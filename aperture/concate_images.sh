@@ -1,0 +1,2 @@
+convert aperture_trace_20140525_H.png aperture_trace_20140525_K.png +append aperture_trace_20140525_HK.png
+convert flat_on_y_derivative_20140525_H.png flat_on_y_derivative_20140525_K.png +append flat_on_y_derivative_20140525_HK.png
