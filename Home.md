@@ -5,7 +5,7 @@ It is still work in progress and more will be added later.
 1. Preprocessing
    1. [Readout Pattern](readout_pattern)
    2. [Badpixel Masks ](badpixel_masks)
-1. Defining the Apertures
+1. [Defining the Apertures](aperture_trace)
 1. Dispersion Calibration (IN PROGRESS)
 1. Flux Calibration & Telluric Correction (TODO)
 1. Extraction of Object Spectra (TODO)
