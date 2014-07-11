@@ -9,7 +9,7 @@ Here are comparison of patterns from different exposure (all are from FLAT_OFF i
 [[destriper/readout_horizontal_pattern_H.png]]
 
 * The pattern is repeated for every 128 pixel.
-* In fact, they are repeated for every 64 pixel with an mirrored pattern (improve the wording).
+* In fact, they are repeated for every 64 pixel with a mirrored pattern (improve the wording).
 
 The easiest way to remove this is to subtract the median value for each row.
 This approach generally works well. However, it seems that the amplitude of the pattern varies with column, and some residuals remain.
