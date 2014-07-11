@@ -1,7 +1,15 @@
+## IGRINS Sky spectra
 
 The initial wavelength solution is based on the OH lines.
 
 Excluding weak and unambiguous lines, about ~250 OH lines are detected in H and ~120 in K. However, most of these lines are doublets, so the number of points meaningful for wavelength solution is about half of them.
+
+The observed sky spectra and the line list from literature is shown in the link below
+
+* **[IGRINS Sky H-band spectra](http://leejjoon.kasi.re.kr/igrins/ThAr/sky_H.html)**
+* **[IGRINS Sky K-band spectra](http://leejjoon.kasi.re.kr/igrins/ThAr/sky_K.html)**
+
+The spectra are currently wavelength-calibrated using the 2-D polynomial fitting as described below.
 
 Given that there are about 20 orders, number of points per order in ~5 for H. For K, OH lines are only detected in higher orders (short wavelengths) and average number of points (for orders with OH lines) is also similar. Thus, it is not very reliable to derive the wavelength solution for each order.
 
@@ -65,6 +73,5 @@ Given that there is a significant pattern in the residual, the error will be sig
 The coverage of ZEMAX simulation in K band is relatively good. However, a few more higher orders (shorter wavelengths) results will be better.
 
 [[wvl_zemax/align_zemax_20140316_K_fig1_coverage.png]]
-
 
 
