@@ -67,6 +67,6 @@ Cut along the central columns. From top to bottom,
 ## ThAr K
 
 [[destriper/destriper_test_image_thar_w_mask_K.png]]
-[link to original image](destriper_test_image_thar_w_mask_K.png)
+[link to original image](destriper/destriper_test_image_thar_w_mask_K.png)
 
 [[destriper/destriper_test_cut_thar_w_mask_K.png]]
