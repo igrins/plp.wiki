@@ -9,7 +9,7 @@ It is still work in progress and more will be added later. Not all things mentio
 1. [Defining the Apertures](aperture_trace)
 1. Dispersion Calibration
    1. [2-D fitting w/ OH lines](dispersion_cal) (IN PROGRESS)
-   2. Th-Ar lamp & Ur lamp
+   2. [Th-Ar lamp](thar_lamp) & Ur lamp
    3. Telluric lines
 1. Flux Calibration & Telluric Correction (TODO)
 1. Extraction of Object Spectra (TODO)
