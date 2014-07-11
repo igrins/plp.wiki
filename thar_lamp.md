@@ -9,6 +9,7 @@ While the observed spectra of the lamp show large number of lines, only the brig
 Here is an example spectrum of H band order #119.
 
 [[thar/ThAr_H_o119.png]]
+[show full size](thar/ThAr_H_o119.png)
 
 * The black solid line is the IGRINS observed spectrum. Blue and yellow lines are from adjacent orders.
 * Black vertical lines in the negative value range is the line list from the literatures.
@@ -24,7 +25,6 @@ Identifying lines from K band ThAr need to be more careful. Below is the typical
 Here is the extracted spectra of K band order 85. The contribution of bright lines in adjacent orders are estimated and they are plotted as gray filled area (the method currently used is not perfect although should be suitable for line identification purpose. This may need to improved if required). For example, two lines around 2.086 um are not real lines but artifacts. We can see that there are several other lines that are not real.
 
 [[thar/ThAr_K_o085.png]]
-
 
 
 
