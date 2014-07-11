@@ -40,7 +40,11 @@ Here are example when a mask is used.
 
 [[destriper/destriper_test_image_flat_off_w_mask_H.png]]
 
-Cut along the central columns.
+Cut along the central columns. From top to bottom, 
+
+* from the original image
+* from the image where the pattern is subtracted using the first method.
+* the second method.
 
 [[destriper/destriper_test_cut_flat_off_w_mask_H.png]]
 
