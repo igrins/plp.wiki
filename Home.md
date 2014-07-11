@@ -6,6 +6,7 @@ It is still work in progress and more will be added later. Not all things mentio
 1. Preprocessing
    1. [Readout Pattern](readout_pattern)
    2. [Badpixel Masks ](badpixel_masks)
+   3. Cosmic Rays
 1. [Defining the Apertures](aperture_trace)
 1. Dispersion Calibration (IN PROGRESS)
    1. [2-D fitting w/ OH lines](dispersion_cal) 
