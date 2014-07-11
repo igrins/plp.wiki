@@ -74,4 +74,7 @@ The coverage of ZEMAX simulation in K band is relatively good. However, a few mo
 
 [[wvl_zemax/align_zemax_20140316_K_fig1_coverage.png]]
 
+It would be better if we can have ZEMAX simulation with 
 
+* wider wavelength coverage (especially in H)
+* covering more order (a few more higher in K)
