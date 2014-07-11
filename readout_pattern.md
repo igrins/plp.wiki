@@ -1,3 +1,5 @@
+(Not sure if this is a reasonable name.)
+
 The raw images show horizontal pattern, both in H and K band. The patterns are different for H and K, and different patterns are observed for each readout.
 
 Here is an example of such a pattern shown in the FLAT_OFF image.
