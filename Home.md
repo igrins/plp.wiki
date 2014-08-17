@@ -6,11 +6,13 @@ It is still work in progress and more will be added later. Not all things mentio
 1. Preprocessing
    1. [Readout Pattern](readout_pattern)
    2. [Badpixel Masks ](badpixel_masks)
-   3. Cosmic Rays
+   3. [Cosmic Rays](cosmic_rays)
 1. [Defining the Apertures](aperture_trace)
 1. [Dispersion Calibration](dispersion_calibarion)
    1. [2-D fitting w/ OH lines](dispersion_cal) 
    2. [Th-Ar lamp & Ur lamp](thar_lamp)
    3. Telluric lines
+1. Extraction of Object Spectra
+   1. [Stellar source](stellar_source_extraction)
+   1. [Extended source](extended_source_extraction)
 1. Flux Calibration & Telluric Correction (TODO)
-1. Extraction of Object Spectra (TODO)
