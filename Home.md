@@ -1,7 +1,7 @@
 Welcome to the IGRINS Pipeline Package (PLP) wiki!
+
 This is to give you an overview of how pipeline works (or should work).
-The code is originally developed by a team lead by Prof. Soojong Pak at KHU ([link](http://irlab.khu.ac.kr/~igrins/)). The code will be further improved by Dr.Jae-Joon Lee at KASI.
-It is still work in progress and more will be added later. Not all things mentioned in this wiki are reflected in the current PLP code. But they will be merged eventually.
+The code is originally developed by a team lead by Prof. Soojong Pak at KHU ([link](http://irlab.khu.ac.kr/~igrins/)). The code is being improved by Dr.Jae-Joon Lee at KASI where it is still a work in progress. The contents of this document deals the pipeline in development, and should not be considered valid for the original pipeline by KHU. Changes have been quite significant.
 
 1. Preprocessing
    1. [Readout Pattern](readout_pattern)
