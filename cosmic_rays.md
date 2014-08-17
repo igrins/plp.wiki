@@ -1,0 +1,3 @@
+Cosmic rays removal is currently done during the spectrum extraction step. Currently, it is only done for stellar sources where the spatial profile is estimated by the pipeline during the extraction step. Any pixel which deviate significantly from the derived spatial profile is marked as cosmic ray.
+
+This is not done for extended sources as the current pipeline do not estimate its spatial profile for extended source (assuming the they are line dominated. We can still do this for continuum dominated extended source). For extended source, we may simple median-smooth the spectrum along the spatial direction and try to detect pixels with abnormal value. This is on the TODO list.
