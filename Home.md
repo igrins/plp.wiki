@@ -12,7 +12,8 @@ The code is originally developed by a team lead by Prof. Soojong Pak at KHU ([li
    1. [2-D fitting w/ OH lines](dispersion_cal) 
    2. [Th-Ar lamp & Ur lamp](thar_lamp)
    3. Telluric lines
-1. Extraction of Object Spectra
+1. Extraction of 1-d Spectra
    1. [Stellar source](stellar_source_extraction)
    1. [Extended source](extended_source_extraction)
+1. Distortion corrected 2-d spectra (TODO)
 1. Flux Calibration & Telluric Correction (TODO)
