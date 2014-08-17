@@ -7,7 +7,7 @@ The variance map is basically derived using the A+B with addition variance term 
 
 When extraction is performed, each pixel is shifted back to match the reference position according to the distortion map, and registered to its reference pixel. The weighted mean is calculated according to their reference pixel. The registering is simply done in nearest-neighbor kind of way which need to be improved in the future.
 
-
+The extracted spectra is stored as a 2-d image where the x-axis is pixel position and y-axis is order. The wavelength solution for each order is stored in the header as a Chebyshev polynomial. The file is meant to be compatible with IRAF products and should work with IRAF splot and other tools.
 
 
 
