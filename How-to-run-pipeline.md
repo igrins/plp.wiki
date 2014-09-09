@@ -5,6 +5,7 @@ The IGRINS pipeline version 2 depends on following packages. While optional, it 
 - astropy
 - stsci.image
 - matplotlib
+- pandas (optional. required for plot-spec recipe)
 
 Once you have your dependency sorted out, you have to download the current version of pipeline. Since the pipeline is undergoing active development, it is recommended that you use "git clone" to download the source. If you are not familiar with "git", you may download the most recent tarball of the pipeline package from [this page](https://github.com/igrins/plp/releases).
 
