@@ -10,7 +10,7 @@ The IGRINS pipeline version 2 depends on following packages. While optional, it 
 Once you have your dependency sorted out, you have to download the current version of pipeline. Since the pipeline is undergoing active development, it is recommended that you use "git clone" to download the source. If you are not familiar with "git", you may download the most recent tarball of the pipeline package from [this page](https://github.com/igrins/plp/releases).
 
 ```sh
-> git clone git@github.com:igrins/plp.git .
+> git clone https://github.com/igrins/plp.git
 ```
 
 or 
