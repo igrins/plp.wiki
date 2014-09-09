@@ -2,7 +2,7 @@ Welcome to the IGRINS Pipeline Package (PLP) wiki!
 
 Here is an brief introduction on how to run this pipeline.
 
-   - [How to run](how_to_run)
+   - [How to run](How to run pipeline)
 
 This is to give you an overview of how pipeline works (or should work).
 The code is originally developed by a team lead by Prof. Soojong Pak at KHU ([link](http://irlab.khu.ac.kr/~igrins/)). The code is being improved by Dr.Jae-Joon Lee at KASI where it is still a work in progress. The contents of this document deals the pipeline in development, and should not be considered valid for the original pipeline by KHU. Changes have been quite significant.
