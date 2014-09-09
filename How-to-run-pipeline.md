@@ -19,7 +19,7 @@ or
 > tar xvf name_of_the_tar_file.tgz
 ```
 
-No separate installation process is required for now, and you are supposed run everything within the source directory (this may change eventually). You should a file called "igr_pipe.py", which is the main executable to run the pipeline. Try to run it like below, and you should see a similar error message.
+No separate installation process is required for now, and you are supposed run everything within the source directory (this may change eventually). In the source directory, you should see a file called "igr_pipe.py", which is the main executable to run the pipeline. Try to run it like below, and you should see a similar error message.
 
 ```sh
 > python ./igr_pipe.py 
