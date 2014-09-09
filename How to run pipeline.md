@@ -29,9 +29,28 @@ usage: igr_pipe.py [-h]
 igr_pipe.py: error: too few arguments
 ```
 
-The first step you have to do is to make a link to IGRINS rawdata. The data should be stored under the directory "indata" according to its UT date. For example, "indata/20140525" should contain data from 2014-05-25.
+The first step you have to do is to make a link to IGRINS rawdata. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. For example, "indata/20140525" should contain data taken in 2014-05-25.
+
+```sh
+> ls indata/20140525
+IGRINS_DT_Log_20140525-1_H.txt  SDCH_20140525_0083.fits
+IGRINS_DT_Log_20140525-1_K.txt   SDCK_20140525_0001.fits
+IGRINS_DT_Log_20140526-1_H.txt   SDCK_20140525_0002.fits
+IGRINS_DT_Log_20140526-1_K.txt   SDCK_20140525_0003.fits
+SDCH_20140525_0001.fits          SDCK_20140525_0004.fits
+SDCH_20140525_0002.fits          SDCK_20140525_0005.fits
+SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
+...
+```
 
 To run the pipeline, you need to have a log file listing observation groups and recipe names to be applied. While we provide recipe logs for 2014-05 and 2014-07 runs (files are under directory called "recipe_logs"), you need to create the log file for your own run unfortunately. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. See [this link]() for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
+
+```sh
+> ls recipe_logs
+20140524.recipes  20140707.recipes  20140710.recipes  20140713.recipes
+20140525.recipes  20140708.recipes  20140711.recipes
+20140526.recipes  20140709.recipes  20140712.recipes
+```
 
 The order of pipeline processing is
 
@@ -49,15 +68,15 @@ For example, to process flat for a day of 20140525,
 
 This will process "H" band data of a group whose first ObsID is 42 using recipe "FLAT".
 
-There may be multiple observation groups with recipe name of "FLAT", and the default behavior is to process all the groups and both "H" and "k" band. For this, you can simple do
+There may be multiple observation groups with recipe name of "FLAT", and the default behavior is to process all the groups and both "H" and "k" band. For this, you can simply do
 
 ```sh
 > python ./igr_pipe.py flat 20140525
 ```
 
-The processed data will be saved under "calib/primary/20140525" and "outdata/20140525". "calib/primary" will contain files required by other recipes. Under the directory "outdata/20140525/qa", several figures should be generated. It is supposed to help you check the quality assurance, although it is not as descriptive as it meant to be. For example,
+The processed data will be saved under "calib/primary/20140525" and "outdata/20140525". "calib/primary" will contain files required by other recipes. Under the directory "outdata/20140525/qa", several figures should have been generated. It is supposed to help you with the quality assurance, although it is not as complete and descriptive as it meant to be. For example,
 
-...
+ - add some example figureshere
 
 Next is to process ThAr lamp files.
 
@@ -120,7 +139,7 @@ Here ia a small script that go through all the necessary recipes.
 
 ```sh
 UTDATE=20140525
-#for RECIPE in flat thar sky-wvlsol a0v-ab stellar-ab  extended-ab extended-onoff plot-spec publish-html
+for RECIPE in flat thar sky-wvlsol a0v-ab stellar-ab extended-ab extended-onoff plot-spec publish-html
 do
  python igr_pipe.py $RECIPE $UTDATE
  rc=$?
@@ -132,7 +151,7 @@ done
 
 In this case, the last recipe "publish-html" produces the extracted spectra under "html/20140525" as html pages.
 
-To check the spectra, you may need to run a web server under the "html" directory. 
+To check the spectra, you may need to run a web server under the "html" directory. The easiest way is to use python's SimpleHTTPServer module.
 
 ```sh
 cd html
@@ -140,6 +159,8 @@ python -m SimpleHTTPServer
 ```
 
 This will run a very simple web server listening to port 8000. Now in your browser, visit "http://localhost:8000/20140525/".
+
+You will see a list of targets observed in 20140525. The links on the right side will give you extracted spectra.
 
 If you have a firefox, you don't need to run a webserver.
 
