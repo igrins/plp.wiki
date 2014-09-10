@@ -1,4 +1,4 @@
-The IGRINS pipeline version 2 depends on following packages. While optional, it is recommended that you use [virtualenv](https://virtualenv.pypa.io/en/latest/).
+The IGRINS pipeline version 2 depends on following packages. While optional, it is recommended that you use [virtualenv](https://virtualenv.pypa.io/en/latest/). Note that if you are using [Ureka](http://ssb.stsci.edu/ureka/), all these packages are already installed.
 
 - numpy
 - scipy
@@ -43,7 +43,7 @@ SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
 ...
 ```
 
-To run the pipeline, you need to have a log file listing observation groups and recipe names to be applied. While we provide recipe logs for 2014-05 and 2014-07 runs (files are under directory called "recipe_logs"), you need to create the log file for your own run unfortunately. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. See [this link]() for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
+To run the pipeline, you need to have a log file listing observation groups and recipe names to be applied. While we provide recipe logs for 2014-05 and 2014-07 runs (files are under directory called "recipe_logs"), you need to create the log file for your own run unfortunately. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. See [this link](How to prepare recipe logs) for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
 
 ```sh
 > ls recipe_logs
