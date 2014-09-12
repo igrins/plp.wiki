@@ -9,3 +9,22 @@ Make an adjustment and rename it to 'recipe_logs/20140525.recipes'.
 
 This will read in the file "indata/20140525/IGRINS_DT_Log_20140525-1_H.txt" and make a draft version of recipe logs at 'recipe_logs/20140525.recipes.tmp'. You should change this.
 
+Often, the original DT_log file does not contain enough information thus the recipe log is incomplete or wrong, which needs to be fixed by a user.
+
+The recipe log should have a form like below.
+
+```
+OBJNAME, OBJTYPE, GROUP1, GROUP2, EXPTIME, RECIPE, OBSIDS, FRAMETYPES
+# Avaiable recipes : FLAT, THAR, SKY, A0V_AB, STELLAR_AB, EXTENDED_AB
+, FLAT, 1, 1, 30.000000,FLAT, 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61, OFF OFF OFF OFF OFF OFF OFF OFF OFF OFF ON ON ON ON ON ON ON ON ON ON
+ThAr, ARC, 1, 1, 10.000000,THAR, 62 63 64 65 66,
+RCor Bor, TAR, 1, 1, 60.000000,STELLAR_AB, 74 75 76 77, A B B A
+26 Ser, STD, 1, 1, 90.000000,A0V_AB, 78 79 80 81, A B B A
+...
+```
+
+* You need to comment out/delete any lines that is not needed for pipeline (use # to comment out).
+* The first line is a header describing each column. The columns you have to take care are RECIPE, OBSIDS and FRAMETYPES.
+* As the current Data-taking package does not correctly write GROUP numbers (they are all 1s), the observations are grouped by the OBJNAME, OBJTYPE and EXPTIME. This grouping can be wrong and you need to regroup those observations. 
+* FRAMETYPES of ON/OFF and A/B may not be correctly recorded or may be missing, and you need to correct this too. FRAMETYPES are not required for THAR and SKY.
+
