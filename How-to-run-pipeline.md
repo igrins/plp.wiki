@@ -169,3 +169,20 @@ If you have a firefox, you don't need to run a webserver.
 ```
 
 You may be able to do this with other browser. It depends on the security policy of your browser (with chrome, running this way would not give you correctly rendered page because of the default security policy of chrome.)
+
+## When some calibration observation is missing.
+
+The current pipeline requires FLAT, THAR, SKY calibrations for each night. Often, some of these calibration files are missing.
+The easiest workaround is to make a symlink to existing calibration directory. For example, no calibration files are available for 20140712. You may use calibrations from 20140710. What you have to do link "calib/primary/20140710" to "calib/primary/20140712".
+
+```sh
+> cd calib/primary
+> ln -s 20140710 20140712
+```
+
+You should now be able to extract spectra of 20140712 using recipes like "A0V_AB", "STELLAR_AB", etc.
+
+
+
+
+
