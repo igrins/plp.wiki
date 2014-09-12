@@ -1,5 +1,5 @@
 To run the pipeline, you need to have a file describing recipes to be used to each group of observations.
-A helper script is available to ease this task
+A helper script is available to ease this task. However, this script is never meant to be complete nor comprehensive. A lot of manual tweaking is still required. This step won't necessary if the IGRINS data-taking package correctly records all the relevant information in the future.
 
 ```sh
 > python igr_pipe.py prepare-recipe-logs 20140525
