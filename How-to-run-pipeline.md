@@ -1,11 +1,12 @@
-The IGRINS pipeline version 2 depends on following packages. While optional, it is recommended that you use [virtualenv](https://virtualenv.pypa.io/en/latest/). Note that if you are using [Ureka](http://ssb.stsci.edu/ureka/), all these packages are already installed.
+The IGRINS pipeline version 2 depends on following packages. The version number of these modules in the development environment is shown in the parentheses. The pipeline may not work with older version of these modules. Although it is not essential, you may consider using [virtualenv](https://virtualenv.pypa.io/en/latest/) to install these packages. Also note that if you are using [Ureka](http://ssb.stsci.edu/ureka/), all these packages are already installed.
 
-- numpy
-- scipy
-- astropy
-- stsci.image
-- matplotlib
-- pandas (optional. required for plot-spec recipe)
+- numpy (1.8.2)
+- scipy (0.14.0)
+- astropy (0.3.2)
+- stsci.image (2.1)
+- matplotlib (1.4.0)
+- pandas (0.14.1, optional. required for html output of plot-spec recipe)
+- jinja2 (2.7.2, optional. required for html output of plot-spec recipe)
 
 Once you have your dependency sorted out, you have to download the current version of pipeline. Since the pipeline is undergoing active development, it is recommended that you use "git clone" to download the source. If you are not familiar with "git", you may download the most recent tarball of the pipeline package from [this page](https://github.com/igrins/plp/releases).
 
