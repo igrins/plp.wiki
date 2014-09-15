@@ -64,7 +64,7 @@ The order of pipeline processing is
 For example, to process flat for a day of 20140525,
 
 ```sh
-> python ./igr_pipe.py flat 20140525 -s 42 -b "H" 
+> python ./igr_pipe.py flat 20140525 -s 64 -b "H" 
 ```
 
 This will process "H" band data of a group whose first ObsID is 42 using recipe "FLAT".
