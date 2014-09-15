@@ -124,8 +124,9 @@ The extracted spectra will be saved under "outdata/20140525" with file name endi
 ```
 
 This will give two matplotlib figures. The first figure shows extracted spectra and its S/N. The second figure (lower panel) is target spectra divided by A0V spectra for quick telluric correction. The upper panel is the spectra of (flattened) A0V spectra for comparison. Note that this is for quick-look only.
+Without "-i" option, a static figure is saved under the "qa" directory. Supplying "--html-output" option will produce files related to html output under "html/20140525".
 
-Similarly, you can process "extended-ab" and "extended-onoff". The extraction of 1d spectra from extended source is not optimal and needs to be improved. "extended-ab" is for compact extended source which was observed in ABBA mode. "extended-onoff" is for extended source with large extent where a separate off position was observed. 
+Similar to "stellar-ab", you can process "extended-ab" and "extended-onoff". The extraction of 1d spectra from extended source is not optimal and needs to be improved. "extended-ab" is for compact extended source which was observed in ABBA mode. "extended-onoff" is for extended source with large extent where a separate off position was observed. 
 
 
 ```sh
@@ -140,7 +141,7 @@ Here ia a small script that go through all the necessary recipes.
 
 ```sh
 UTDATE=20140525
-for RECIPE in flat thar sky-wvlsol a0v-ab stellar-ab extended-ab extended-onoff plot-spec publish-html
+for RECIPE in flat thar sky-wvlsol a0v-ab stellar-ab extended-ab extended-onoff
 do
  python igr_pipe.py $RECIPE $UTDATE
  rc=$?
@@ -149,6 +150,15 @@ do
  fi
 done
 ```
+
+To produce interactive html page,
+
+```sh
+UTDATE=20140525
+python igr_pipe.py plot-spec $UTDATE --html-output
+python igr_pipe.py publish-html $UTDATE
+```
+
 
 In this case, the last recipe "publish-html" produces the extracted spectra under "html/20140525" as html pages.
 
