@@ -7,7 +7,8 @@ The IGRINS pipeline version 2 depends on following packages. The version number 
 - matplotlib (1.4.0) *1.3.1
 - pandas (0.14.1, optional. required for html output of plot-spec recipe) *1.13.1
 - jinja2 (2.7.2, optional. required for html output of plot-spec recipe)
-        ### *version is in Ureka 1.4.1.1 (mychun 2014-10-13) ###
+        
+   ### *version is in Ureka 1.4.1.1 (mychun 2014-10-13) ###
  
 Once you have your dependency sorted out, you have to download the current version of pipeline. Since the pipeline is undergoing active development, it is recommended that you use "git clone" to download the source. If you are not familiar with "git", you may download the most recent tarball of the pipeline package from [this page](https://github.com/igrins/plp/releases).
 
