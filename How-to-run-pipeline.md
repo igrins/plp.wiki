@@ -193,7 +193,7 @@ The easiest workaround is to make a symlink to existing calibration directory. F
 > ln -s 20140710 20140712
 ```
 
-You should now be able to extract spectra of 20140712 using recipes like "A0V_AB", "STELLAR_AB", etc.
+You can now be able to extract spectra of 20140712 using recipes like "A0V_AB", "STELLAR_AB", etc.
 
 
 
