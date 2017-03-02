@@ -52,7 +52,7 @@ SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
 ...
 ```
 
-To run the pipeline, you need to have a log file listing observation groups and recipe names to be applied. While we provide recipe logs for 2014-05 and 2014-07 runs (files are under directory called "recipe_logs"), you need to create the log file for your own run unfortunately. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. See [this link](How to prepare recipe logs) for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
+To run the pipeline, you need to have a log file listing observation groups and recipe names to be applied. While we provide recipe logs for 2014-05 and 2014-07 runs (files are under directory called "recipe_logs"), you need to create the log file for your own run unfortunately. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. See [[this link|How to prepare recipe logs]] for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
 
 ```sh
 > ls recipe_logs
@@ -122,6 +122,8 @@ This will extract H-band spectra of a group with starting obsID of 11 (V2247Oph)
 ```sh
 > python ./igr_pipe.py stellar-ab 20140525
 ```
+
+[[Here|One dimensional spectra extraction]] is some more details on the extraction with available options.
 
 The extracted spectra will be saved under "outdata/20140525" with file name ending with "spec.fits". The file should be compatible with tools like IRAF splot. To quick-look view of the spectrum, 
 
