@@ -1,4 +1,4 @@
-The IGRINS pipeline version 2 depends on following packages. The version number of these modules in the development environment is shown in the parentheses. The pipeline may not work with older version of these modules. Although it is not essential, you may consider using [virtualenv](https://virtualenv.pypa.io/en/latest/) to install these packages. Also note that if you are using [Ureka](http://ssb.stsci.edu/ureka/), all these packages are already installed.
+The IGRINS pipeline version 2.2 depends on following packages. The version number of these modules in the development environment is shown in the parentheses. The pipeline may not work with older version of these modules. I personally recommend you to use conda package management system (https://conda.io). Although it is not essential, it is recommended that you create a separate environment.
 
 - numpy (1.8.2) *1.8.1
 - scipy (0.14.0)
@@ -7,19 +7,25 @@ The IGRINS pipeline version 2 depends on following packages. The version number 
 - matplotlib (1.4.0) *1.3.1
 - pandas (0.14.1, optional. required for html output of plot-spec recipe) *1.13.1
 - jinja2 (2.7.2, optional. required for html output of plot-spec recipe)
-        
-  `_ *version is in Ureka 1.4.1.1 (mychun 2014-10-13) ###_`
+
+``` sh
+> conda create -n igr-pipe python # create an environment named "igr-pipe" (use whatever name you like)
+> source activate igr-pipe # activate the environment
+> conda install numpy scipy astropy matplotlib pandas jinja2
+> conda install -c http://ssb.stsci.edu/astroconda stsci.image
+```
+
+Of course you can install packages like jupyter notebook if you want.
+
+``` sh
+> conda install jupyter
+```
  
-Once you have your dependency sorted out, you have to download the current version of pipeline. Since the pipeline is undergoing active development, it is recommended that you use "git clone" to download the source. If you are not familiar with "git", you may download the most recent tarball of the pipeline package from [this page](https://github.com/igrins/plp/releases).
+Once you have your dependency sorted out, you have to download the current version of pipeline. You may download the most recent tarball of the pipeline package from [this page](https://github.com/igrins/plp/releases).
+If you are not familiar with "git", you can use "git clone" to download the source.
 
 ```sh
 > git clone https://github.com/igrins/plp.git
-```
-
-or 
-
-```sh
-> tar xvf name_of_the_tar_file.tgz
 ```
 
 No separate installation process is required for now, and you are supposed run everything within the source directory (this may change eventually). In the source directory, you should see a file called "igr_pipe.py", which is the main executable to run the pipeline. Try to run it like below, and you should see a similar error message.
@@ -58,8 +64,8 @@ To run the pipeline, you need to have a log file listing observation groups and 
 The order of pipeline processing is
 
 1. flat
-2. thar (ThAr lamp for 1st order wavelength solution)
-3. sky-wvlsol (Sky lines for full wavelength solution)
+2. register-sky (use sky frame to do bootstrapping and an initial wavelength solution)
+3. wvlsol-sky (Sky lines for full wavelength solution)
 4. a0v-ab (extract spectra for A0V telluric standard stars)
 5. stellar-ab, extended-ab, extended-onoff
 
@@ -69,7 +75,7 @@ For example, to process flat for a day of 20140525,
 > python ./igr_pipe.py flat 20140525 -s 64 -b "H" 
 ```
 
-This will process "H" band data of a group whose first ObsID is 42 using recipe "FLAT".
+This will process "H" band data of a group whose first ObsID is 64 using recipe "FLAT".
 
 There may be multiple observation groups with recipe name of "FLAT", and the default behavior is to process all the groups and both "H" and "k" band. For this, you can simply do
 
@@ -77,14 +83,12 @@ There may be multiple observation groups with recipe name of "FLAT", and the def
 > python ./igr_pipe.py flat 20140525
 ```
 
-The processed data will be saved under "calib/primary/20140525" and "outdata/20140525". "calib/primary" will contain files required by other recipes. Under the directory "outdata/20140525/qa", several figures should have been generated. It is supposed to help you with the quality assurance, although it is not as complete and descriptive as it meant to be. For example,
+The processed data will be saved under "calib/primary/20140525" and "outdata/20140525". "calib/primary" will contain files required by other recipes. Under the directory "outdata/20140525/qa", several figures should have been generated. It is supposed to help you with the quality assurance, although it is not as complete and descriptive as it meant to be. =
 
- - add some example figureshere
-
-Next is to process ThAr lamp files.
+Next is to do "register"
 
 ```sh
-> python ./igr_pipe.py thar 20140525 -b "H"
+> python ./igr_pipe.py register-sky 20140525 -b "H"
 ```
 
 As before, this will only process "H" band data. Remove '-b "H"' to process both "H" and "K" bands data.
@@ -92,7 +96,7 @@ As before, this will only process "H" band data. Remove '-b "H"' to process both
 Next is Sky.
 
 ```sh
-> python ./igr_pipe.py sky-wvlsol 20140525 -b "H"
+> python ./igr_pipe.py wvlsol-sky 20140525 -b "H"
 ```
 
 Now, we have all the calibration files ready to extract spectra.
@@ -122,11 +126,11 @@ This will extract H-band spectra of a group with starting obsID of 11 (V2247Oph)
 The extracted spectra will be saved under "outdata/20140525" with file name ending with "spec.fits". The file should be compatible with tools like IRAF splot. To quick-look view of the spectrum, 
 
 ```sh
-> python ./igr_pipe.py plot-spec 20140525 -b "H" -s 11 -i 
+> python ./igr_pipe.py plot-spec 20140525 -b "H" -s 11 -i -m
 ```
 
 This will give two matplotlib figures. The first figure shows extracted spectra and its S/N. The second figure (lower panel) is target spectra divided by A0V spectra for quick telluric correction. The upper panel is the spectra of (flattened) A0V spectra for comparison. Note that this is for quick-look only.
-Without "-i" option, a static figure is saved under the "qa" directory. Supplying "--html-output" option will produce files related to html output under "html/20140525".
+Without "-i" option, a static figure is saved under the "qa" directory. Supplying "--html-output" option will produce files related to html output under "html/20140525". With "-m" option, a model spectra of Vega is multiplied to the divided spectra.
 
 Similar to "stellar-ab", you can process "extended-ab" and "extended-onoff". The extraction of 1d spectra from extended source is not optimal and needs to be improved. "extended-ab" is for compact extended source which was observed in ABBA mode. "extended-onoff" is for extended source with large extent where a separate off position was observed. 
 
@@ -143,7 +147,7 @@ Here ia a small script that go through all the necessary recipes.
 
 ```sh
 UTDATE=20140525
-for RECIPE in flat thar sky-wvlsol a0v-ab stellar-ab extended-ab extended-onoff
+for RECIPE in flat register-sky wvlosl-sky a0v-ab stellar-ab extended-ab extended-onoff
 do
  python igr_pipe.py $RECIPE $UTDATE
  rc=$?
@@ -194,8 +198,4 @@ The easiest workaround is to make a symlink to existing calibration directory. F
 ```
 
 You can now be able to extract spectra of 20140712 using recipes like "A0V_AB", "STELLAR_AB", etc.
-
-
-
-
 
