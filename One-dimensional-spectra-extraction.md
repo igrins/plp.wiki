@@ -39,3 +39,13 @@ python igr_pipe.py a0v-ab 20141023 -b K -s 59 --extraction-mode="gauss(n_comp=2,
 ```
 
 If stddev_list is a list of initial values for stddev of gaussian components, and they are automatically selected if not given. But if n_comp > 3, you must provide stddev_list. The default is to n_comp = 3.
+
+## saving the output spectra with different name ('--basename-postfix')
+
+By default, "extraction" will over-write any existing file. If you want, you can save the output spec with different names. 
+
+```sh
+python igr_pipe.py a0v-ab 20140525 -b K -c recipe.config.igrins128 -s 16 --extraction-mode="simple" --basename-postfix="_simple"
+```
+
+Instead of "SDCK_20140525_0016.spec.fits", a file named "SDCK_20140525_0016_simple.spec.fits" will be created (other files follow the same naming convention).
