@@ -38,6 +38,8 @@ python igr_pipe.py a0v-ab 20141023 -b K -s 59 --extraction-mode="gauss(n_comp=2)
 python igr_pipe.py a0v-ab 20141023 -b K -s 59 --extraction-mode="gauss(n_comp=2, stddev_list=[0.1, 0.2])"
 ```
 
+(Support for optional arguments in the parentheses is not included in the v2.2-alpha.1. It will be included in the next release)
+
 If stddev_list is a list of initial values for stddev of gaussian components, and they are automatically selected if not given. But if n_comp > 3, you must provide stddev_list. The default is to n_comp = 3.
 
 ## saving the output spectra with different name ('--basename-postfix')
