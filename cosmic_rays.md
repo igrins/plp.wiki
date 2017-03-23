@@ -1,1 +1,1 @@
-Cosmic rays removal is currently done during the spectrum extraction step. The default is to let "optimal" algorithm to remove cosmic rays. Additionally, you can run LC-Cosmic routine to remove CRs. The option is described in the [[extraction page|One-dimensional-spectra-extraction]].
+Cosmic rays removal is currently done during the spectrum extraction step. The default is to let "optimal" algorithm to remove cosmic rays. Additionally, you can run LA-Cosmic routine to remove CRs. The option is described in the [[extraction page|One-dimensional-spectra-extraction]].
