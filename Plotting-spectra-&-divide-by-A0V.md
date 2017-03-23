@@ -28,4 +28,4 @@ Again, this is very simple task and may not appropriate for your science.
 
 ## specify A0V to use ('--a0v_obsid=NUMBER')
 
-Specify the starting obsid to be used as a divisor star. If not specified, a nearby A0V spectra is used. The output "spec_a0v.fits" will have a header keyword of "IGR_A0V_BASENAME" indicating which spectra was used as a divisor.
+Specifies the starting obsid to be used as a divisor star. If not specified, a nearby A0V spectra is used. The output "spec_a0v.fits" will have a header keyword of "IGR_A0V_BASENAME" indicating which spectra was used as a divisor.
