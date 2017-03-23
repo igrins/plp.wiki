@@ -24,7 +24,8 @@ Specify the starting obsid to be used as a divisor star. If not specified, a nea
 # divide-a0v
 
 This is a simple command to produce a output fits spectra which is divided by A0V and multiplied by vega model.
+Again, this is very simple task and may not appropriate for your science.
 
 ## specify A0V to use ('--a0v_obsid=NUMBER')
 
-Specify the starting obsid to be used as a divisor star. If not specified, a nearby A0V spectra is used.
+Specify the starting obsid to be used as a divisor star. If not specified, a nearby A0V spectra is used. The output "spec_a0v.fits" will have a header keyword of "IGR_A0V_BASENAME" indicating which spectra was used as a divisor.
