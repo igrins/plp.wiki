@@ -9,10 +9,10 @@ The IGRINS pipeline version 2.2 depends on following packages. The version numbe
 - jinja2 (2.7.2, optional. required for html output of plot-spec recipe)
 
 ``` sh
-> conda create -n igr-pipe python # create an environment named "igr-pipe" (use whatever name you like)
+> conda create -n igr-pipe python=2.7 # create an environment named "igr-pipe" (use whatever name you like)
 > source activate igr-pipe # activate the environment
-> conda install numpy scipy astropy matplotlib pandas jinja2
-> conda install -c http://ssb.stsci.edu/astroconda stsci.image
+> conda install numpy=1.8.2 scipy=0.14.0 astropy=0.3.2 matplotlib=1.4.0 pandas=0.14.1 jinja2=2.7.2
+> conda install -c http://ssb.stsci.edu/astroconda stsci.image=2.1
 ```
 
 Of course you can install packages like jupyter notebook if you want.
