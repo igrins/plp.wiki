@@ -33,9 +33,9 @@ python igr_pipe.py a0v-ab 20141023 -b K -s 59 --extraction-mode=simple
 By default, spatial profile along the slit is interpolated using cubic-spline(--slit-profile-mode=simple). Another option is to fit it with multiple Gaussian components (--slit-profile-mode=gauss). 
 
 ``` sh
-python igr_pipe.py a0v-ab 20141023 -b K -s 59 --extraction-mode=gauss
-python igr_pipe.py a0v-ab 20141023 -b K -s 59 --extraction-mode="gauss(n_comp=2)"
-python igr_pipe.py a0v-ab 20141023 -b K -s 59 --extraction-mode="gauss(n_comp=2, stddev_list=[0.1, 0.2])"
+python igr_pipe.py a0v-ab 20141023 -b K -s 59 --slit-profile-mode=gauss
+python igr_pipe.py a0v-ab 20141023 -b K -s 59 --slit-profile-mode="gauss(n_comp=2)"
+python igr_pipe.py a0v-ab 20141023 -b K -s 59 --slit-profile-mode="gauss(n_comp=2, stddev_list=[0.1, 0.2])"
 ```
 
 (Support for optional arguments in the parentheses is not included in the v2.2-alpha.1. It will be included in the next release)
