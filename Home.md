@@ -2,10 +2,10 @@ Welcome to the IGRINS Pipeline Package (PLP) wiki!
 
 Here is an brief introduction on how to run this pipeline.
 
+   - [[How to prepare recipe logs]]
    - [[How to run|How to run pipeline]]
 
-This is to give you an overview of how pipeline works (or should work).
-Although initial version of the pipeline was originally developed by a team lead by Prof. Soojong Pak at KHU ([link](http://irlab.khu.ac.kr/~igrins/)), this is a new version which is mostly rewritten from the scratch.
+Below gives you an overview of how pipeline works (or should work).
 
 1. Preprocessing
    1. [[Readout Pattern|readout_pattern]]
