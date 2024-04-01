@@ -2,6 +2,7 @@ Welcome to the IGRINS Pipeline Package (PLP) wiki!
 
 Here is an brief introduction on how to run this pipeline.
 
+   - [[How to install]]
    - [[How to prepare recipe logs]]
    - [[How to run|How to run pipeline]]
 
