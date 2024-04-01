@@ -1,33 +1,3 @@
-The IGRINS pipeline version 2.2 depends on following packages. The version number of these modules in the development environment is shown in the parentheses. The pipeline may not work with older version of these modules. I personally recommend you to use conda package management system (https://conda.io). Although it is not essential, it is recommended that you create a separate environment.
-
-- numpy (1.8.2) *1.8.1
-- scipy (0.14.0)
-- astropy (0.3.2)
-- stsci.image (2.1)
-- matplotlib (1.4.0) *1.3.1
-- pandas (0.14.1, optional. required for html output of plot-spec recipe) *1.13.1
-- jinja2 (2.7.2, optional. required for html output of plot-spec recipe)
-
-``` sh
-> conda create -n igr-pipe python=2.7 # create an environment named "igr-pipe" (use whatever name you like)
-> source activate igr-pipe # activate the environment
-> conda install numpy=1.8.2 scipy=0.14.0 astropy=0.3.2 matplotlib=1.4.0 pandas=0.14.1 jinja2=2.7.2
-> conda install -c http://ssb.stsci.edu/astroconda stsci.image=2.1
-```
-
-Of course you can install packages like jupyter notebook if you want.
-
-``` sh
-> conda install jupyter
-```
- 
-Once you have your dependency sorted out, you have to download the current version of pipeline. You may download the most recent tarball of the pipeline package from [this page](https://github.com/igrins/plp/releases).
-If you are not familiar with "git", you can use "git clone" to download the source.
-
-```sh
-> git clone https://github.com/igrins/plp.git
-```
-
 No separate installation process is required for now, and you are supposed run everything within the source directory (this may change eventually). In the source directory, you should see a file called "igr_pipe.py", which is the main executable to run the pipeline. Try to run it like below, and you should see a similar error message.
 
 ```sh
