@@ -1,3 +1,5 @@
+If you are just getting started, see [[How to Install]] for how to install the IGRINS PLP and set up your raw data.
+
 No separate installation process is required for now, and you are supposed run everything within the source directory (this may change eventually). In the source directory, you should see a file called "igr_pipe.py", which is the main executable to run the pipeline. Try to run it like below, and you should see a similar error message.
 
 ```sh
@@ -6,20 +8,6 @@ usage: igr_pipe.py [-h]
                    {flat,thar,sky-wvlsol,a0v-ab,stellar-ab,extended-ab,extended-onoff,plot-spec,publish-html}
                    ...
 igr_pipe.py: error: too few arguments
-```
-
-The first step you have to do is to make a link to IGRINS rawdata. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. For example, "indata/20140525" should contain data taken in 2014-05-25.
-
-```sh
-> ls indata/20140525
-IGRINS_DT_Log_20140525-1_H.txt  SDCH_20140525_0083.fits
-IGRINS_DT_Log_20140525-1_K.txt   SDCK_20140525_0001.fits
-IGRINS_DT_Log_20140526-1_H.txt   SDCK_20140525_0002.fits
-IGRINS_DT_Log_20140526-1_K.txt   SDCK_20140525_0003.fits
-SDCH_20140525_0001.fits          SDCK_20140525_0004.fits
-SDCH_20140525_0002.fits          SDCK_20140525_0005.fits
-SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
-...
 ```
 
 To run the pipeline, you need to have a log file listing observation groups and recipe names to be applied. While we provide recipe logs for 2014-05 and 2014-07 runs (files are under directory called "recipe_logs"), you need to create the log file for your own run unfortunately. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. See [[this link|How to prepare recipe logs]] for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
