@@ -20,7 +20,7 @@ The PLP has the following python dependencies:
 - astroscrappy (recommended if you want to use cosmic ray rejection   https://astroscrappy.readthedocs.io/en/latest/)
 
 
-Below is an example of the commands you want to type into the terminal to install the PLP (after installing Anaconda) and set up the various python dependencies.  In this example, we create the environment igrins-plp-env.  You can copy and paste it into your terminal and it should :
+After installing Anaconda, below is an example of the commands you want to type into the terminal to create the a python environment (here called igrins-plp-env), install the various python dependencies, and install the PLP by cloning it from the git repo.  You can copy and paste what is below into your terminal and it should work:
 ```
 conda create --name igrins-plp-env --channel=conda-forge python=3.11
 conda activate igrins-plp-env
