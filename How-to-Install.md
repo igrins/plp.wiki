@@ -36,7 +36,7 @@ cd PLP
 ```
 
 
-The first step you have to do is to make a link to IGRINS rawdata. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. For example, "indata/20140525" should contain data taken in 2014-05-25.
+Now you need to give the PLP access to your IGRINS raw data. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. For example, "indata/20140525" should contain data taken in 2014-05-25.
 
 ```sh
 > ls indata/20140525
@@ -49,4 +49,4 @@ SDCH_20140525_0002.fits          SDCK_20140525_0005.fits
 SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
 ...
 ```
-You can do this by either copying the raw data into the "indata" directory, or by creating a symbolic link for each night, or creating a symbolic link for the whole "indata" directory itself.  See https://kb.iu.edu/d/abbe for how to create symbolic links.
+You can do this by either copying the raw data directly into the "indata" directory, or by creating a symbolic link for each night, or creating a symbolic link for the whole "indata" directory itself.  See https://kb.iu.edu/d/abbe for how to create symbolic links.
