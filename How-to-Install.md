@@ -7,7 +7,7 @@ If you are familiar with "git", you can use "git clone" to download the source f
 git clone https://github.com/igrins/plp.git
 ```
 
-The IGRINS pipeline version v3.0.0 runs in Python 3.11 (note it is currently incompatible with python 3.12).  It is usually run in Linux or MacOS, but might be installable in Windows (let us know if you get it running).   Install python 3.11 and the latest version of the python dependencies below.
+**The IGRINS pipeline version v3.0.0 runs in Python 3.11 (note it is currently incompatible with python 3.12).**  It is usually run in Linux or MacOS, but might be installable in Windows (let us know if you get it running).   Install python 3.11 and the latest version of the python dependencies below.
 
 The PLP has the following python dependencies:
 
