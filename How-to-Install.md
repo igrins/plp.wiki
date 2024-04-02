@@ -1,7 +1,11 @@
 For managing python and packages, we recommend using Anaconda (https://anaconda.org) and the channel conda-forge. Although it is not essential, you can create a separate environment for running the PLP.
 
 You have to download the current version of pipeline. You may download the most recent tarball of the pipeline package from [the releases page](https://github.com/igrins/plp/releases).
-If you are familiar with "git", you can use "git clone" to download the source.
+If you are familiar with "git", you can use "git clone" to download the source from the master branch.
+
+```
+git clone https://github.com/igrins/plp.git
+```
 
 The IGRINS pipeline version v3.0.0 runs in Python 3.11 (note it is currently incompatible with python 3.12).  It is usually run in Linux or MacOS, but might be installable in Windows (let us know if you get it running).   Install python 3.11 and the latest version of the python dependencies below.
 
