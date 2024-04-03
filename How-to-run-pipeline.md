@@ -92,6 +92,39 @@ DONE RUNNING
 >
 ```
 
+## Steps in pipeline processing
+
+Here we will explain each step in running the pipeline, using the "run.sh" script as our guide.
+
+### Clean up previous files
+
+The "run.sh" script will start by trying to remove any previous data reduction products for the night you are running with the following:
+```
+#Clean up previous files, if any
+rm -r outdata/$UTDATE
+rm -r calib/secondary/$UTDATE
+rm -r calib/primary/$UTDATE
+```
+
+This step is not strictly necessary, as the the PLP will simply overwrite existing files, but exists to clean things up in the "outdata" and "calib" directories before rerunning a night.
+
+### Process flat
+
+The flats are required calibrations for a night.  Processing flats is the very first step you need to run in the pipeline to start reducing a night.  They are processed in run.sh using:
+```
+> python igr_pipe.py flat $UTDATE #Process flat
+```
+
+
+
+### Setup for flexure correction
+
+If you are going to use the flexure correction, which is called for the various recipes with the command line argument "--correct-flexure", you need to run the setup script to make sure the necessary files are generated.  This is done as follows:
+```
+> python ./igr_pipe.py flexure-setup $UTDATE #Setup files needed for flexure correction
+```
+
+
 
 
 The order of pipeline processing is
@@ -102,7 +135,11 @@ The order of pipeline processing is
 4. a0v-ab (extract spectra for A0V telluric standard stars)
 5. stellar-ab, extended-ab, extended-onoff
 
-For example, to process flat for a day of 20140525,
+
+The processed data will be saved under "calib/primary/20140525" and "outdata/20140525". "calib/primary" will contain files required by other recipes. Under the directory "outdata/20140525/qa", several figures should have been generated. It is supposed to help you with the quality assurance, although it is not as complete and descriptive as it meant to be. 
+
+
+For example, to manually process flat for the night of 20140525,
 
 ```sh
 > python ./igr_pipe.py flat 20140525 -s 64 -b "H" 
@@ -115,8 +152,6 @@ There may be multiple observation groups with recipe name of "FLAT", and the def
 ```sh
 > python ./igr_pipe.py flat 20140525
 ```
-
-The processed data will be saved under "calib/primary/20140525" and "outdata/20140525". "calib/primary" will contain files required by other recipes. Under the directory "outdata/20140525/qa", several figures should have been generated. It is supposed to help you with the quality assurance, although it is not as complete and descriptive as it meant to be. =
 
 Next is to do "register"
 
