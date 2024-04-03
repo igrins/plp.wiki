@@ -10,7 +10,8 @@ usage: igr_pipe.py [-h]
 igr_pipe.py: error: too few arguments
 ```
 
-To run the pipeline, you need to have a log file listing observation groups and recipe names to be applied. While we provide recipe logs for 2014-05 and 2014-07 runs (files are under directory called "recipe_logs"), you need to create the log file for your own run unfortunately. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. See [[this link|How to prepare recipe logs]] for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
+All the IGRINS data is organized by nights which follow the date format YYYYMMDD.
+To run the pipeline, you need to have a recipe log file for a given night listing observation groups and recipe names to be applied. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. These recipe log files are stored in the directory called "recipe_logs".
 
 ```sh
 > ls recipe_logs
@@ -18,6 +19,11 @@ To run the pipeline, you need to have a log file listing observation groups and 
 20140525.recipes  20140708.recipes  20140711.recipes
 20140526.recipes  20140709.recipes  20140712.recipes
 ```
+
+You might have been provided a recipe log with your data, or downloaded one from RRISA.  You might want to modify it, or if one was not provided need to create 
+your own.  See [[this link|How to prepare recipe logs]] for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
+
+
 
 The order of pipeline processing is
 
