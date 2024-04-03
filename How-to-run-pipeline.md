@@ -1,6 +1,8 @@
+## Setup
+
 If you are just getting started, see [[How to Install]] for how to install the IGRINS PLP and set up your raw data.
 
-No separate installation process is required for now, and you are supposed run everything within the source directory (this may change eventually). In the source directory, you should see a file called "igr_pipe.py", which is the main executable to run the pipeline. Try to run it like below, and you should see a similar error message.
+The IGRINS PLP runs in Python and there is no separate compilation process.  Once it is cloned or downloaded and you have installed the required Python dependencies, you should be able to run it.  You are supposed run everything within the source directory (this may change eventually). In the source directory, you should see a file called "igr_pipe.py", which is the main executable to run the pipeline. Try to run it like below, and you should see a similar error message.
 
 ```sh
 > python ./igr_pipe.py 
@@ -10,8 +12,10 @@ usage: igr_pipe.py [-h]
 igr_pipe.py: error: too few arguments
 ```
 
+## Recipe Logs
+
 All the IGRINS data is organized by nights which follow the date format YYYYMMDD.
-To run the pipeline, you need to have a recipe log file for a given night listing observation groups and recipe names to be applied. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. These recipe log files are stored in the directory called "recipe_logs".
+To run the pipeline, you need to have a recipe log file for a given night listing observation groups and recipe names to be applied.  The recipe log file serves to tell the pipeline what to do for a given night. This is necessary as no recipe information is recorded in the fits header or other logs during the observations. These recipe log files are stored in the directory called "recipe_logs".
 
 ```sh
 > ls recipe_logs
@@ -21,7 +25,72 @@ To run the pipeline, you need to have a recipe log file for a given night listin
 ```
 
 You might have been provided a recipe log with your data, or downloaded one from RRISA.  You might want to modify it, or if one was not provided need to create 
-your own.  See [[this link|How to prepare recipe logs]] for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
+your own.  See [[How to prepare recipe logs]] for instruction to prepare the recipe log file. Here we assume that you already have the recipe log.
+
+## The run.sh script
+
+To simplify execution of the IGRINS PLP, we provide an example script called "run.sh" in the source directory.  For most users, reducing a night of IGRINS data simply consists of you running the script after you have prepared the night's recipe log.  This script is set up so that the PLP runs "python igr_pipe.py" for nearly all possible recipes you might encounter in the correct order with the optimal settings.  In some circumstances, you might want to create your own modified version of run.sh, but it should work fine for most use cases.
+
+
+The script looks like the following:
+```
+#!/bin/bash
+#Simple script to fully run IGRINS PLP on any UTDATE
+echo "Enter UTDATE:" #Prompt user to enter date
+read UTDATE #Get date from user
+
+#Clean up previous files, if any
+rm -r outdata/$UTDATE
+rm -r calib/secondary/$UTDATE
+rm -r calib/primary/$UTDATE
+
+#Run PLP
+python igr_pipe.py flat $UTDATE #Process flat
+python ./igr_pipe.py register-sky $UTDATE #First pass at wavelength solution using sky frame (incase THAR lamps don't exist)
+python ./igr_pipe.py flexure-setup $UTDATE #Setup files needed for flexure correction
+#python ./igr_pipe.py thar $UTDATE #First pass at wavelength solution using ThAr lamps, looks like current PLP version doesn't even 
+use THAR lamp frames
+python ./igr_pipe.py wvlsol-sky $UTDATE #Second pass at wavelength solution using OH sky emission
+python ./igr_pipe.py a0v-ab $UTDATE --correct-flexure --mask-cosmics #Reduce A0V standard star data
+python ./igr_pipe.py a0v-onoff $UTDATE --correct-flexure --mask-cosmics
+#python ./igr_pipe.py tell-wvsol $UTDATE #Use telluric absorption in A0V std star to fine tune wavelength solution
+python ./igr_pipe.py stellar-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce stellar sources nod on slit
+python ./igr_pipe.py stellar-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce stellar sources nod off 
+slit
+python ./igr_pipe.py extended-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce extended sources nod on slit
+python ./igr_pipe.py extended-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce extended sources not off 
+slit
+python ./igr_pipe.py divide-a0v $UTDATE #Reduce stellar sources nod off slit
+#python igr_pipe.py plot-spec $UTDATE --html-output #Make and publish HTML preview
+#python igr_pipe.py publish-html $UTDATE #Ditto
+echo "Done running"
+echo $UTDATE
+```
+We will explain each step later.
+
+If this is the first time you have run "run.sh," you will need to give it executable permissions.  You only need to do this once.
+```
+> chmod -x run.sh
+```
+
+To run the script to reduce a night of IGRINS data, you simply execute it like so:
+```
+> ./run.sh
+```
+
+It will ask you for the date of the night you want to reduce.  This date will be in the format YYYYMMDD and correspond to both the date for the raw data in the "indata" directory and the recipe file.
+```
+> ./run.sh
+Enter UTDATE:
+2060123
+```
+
+The script will then reduce the entire night automatically and you just need to wait for it to finish.  This can take some time, depending on the number of observations taken in that night and how fast your computer is. You will see a lot of output from the PLP telling you what it is doing.  When it is done, you will see "DONE RUNNING" with the date.
+```
+DONE RUNNING
+2016013
+>
+```
 
 
 
