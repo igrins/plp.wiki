@@ -70,7 +70,7 @@ We will explain each step later.
 
 If this is the first time you have run "run.sh," you will need to give it executable permissions.  You only need to do this once.
 ```
-> chmod -x run.sh
+> chmod +x run.sh
 ```
 
 To run the script to reduce a night of IGRINS data, you simply execute it like so:
