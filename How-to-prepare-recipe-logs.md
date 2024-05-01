@@ -2,7 +2,7 @@ To run the pipeline, you need to have a file describing recipes to be used to ea
 A helper script is available to ease this task. However, this script is never meant to be complete nor comprehensive. A lot of manual tweaking is still required. This step won't necessary if the IGRINS data-taking package correctly records all the relevant information in the future.
 
 ```sh
-> python igr_pipe.py prepare-recipe-logs 20140525
+> python igr_pipe.py prepare-recipe-logs 20140525 --populate-group1
 A draft version of the recipe log is written to 'recipe_logs/20140525.recipes.tmp'.
 Make an adjustment and rename it to 'recipe_logs/20140525.recipes'.
 ```
