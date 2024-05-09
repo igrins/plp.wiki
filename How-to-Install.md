@@ -1,13 +1,9 @@
-For managing python and packages, we recommend using Anaconda (https://anaconda.org) and the channel conda-forge. Although it is not essential, you can create a separate environment for running the PLP.
+## Python requirements
 
-You have to download the current version of pipeline. You may download the most recent tarball of the pipeline package from [the releases page](https://github.com/igrins/plp/releases).
-If you are familiar with "git", you can use "git clone" to download the source from the master branch.
+We highly recommend using Anaconda (https://anaconda.org) and the channel conda-forge for managing python and packages. For running the PLP, you can create a seperate conda enviroment but it is not a requirement.
 
-```
-git clone https://github.com/igrins/plp.git
-```
-
-**The IGRINS pipeline version v3.0.0 runs in Python <= 3.11 (note it is currently incompatible with python 3.12).**  It is usually run in Linux or MacOS, but might be installable in Windows (let us know if you get it running).   Install python 3.11 and the latest version of the python dependencies below.
+**The IGRINS pipeline version v3.0.0 and above runs in Python <= 3.11 and is currently incompatible with python 3.12.**  
+The PLP runs in Linux or MacOS, but but might be installable in Windows (let us know if you get it running).   Install python 3.11 and the latest version of the python dependencies below.
 
 The PLP has the following python dependencies:
 
@@ -19,8 +15,7 @@ The PLP has the following python dependencies:
 - simplejson
 - astroscrappy (recommended if you want to use cosmic ray rejection   https://astroscrappy.readthedocs.io/en/latest/)
 
-
-After installing Anaconda, below is an example of the commands you want to type into the terminal to create the a python environment (here called igrins-plp-env), install the various python dependencies, and install the PLP by cloning it from the git repo.  You can copy and paste what is below into your terminal and it should work:
+After installing Anaconda, below is an example of the commands you want to type into the terminal to create the a python environment (here called igrins-plp-env), install the various python dependencies
 ```
 conda create --name igrins-plp-env --channel=conda-forge python=3.11
 conda activate igrins-plp-env
@@ -31,8 +26,16 @@ conda install matplotlib
 conda install pandas
 conda install simplejson
 conda install astroscrappy
+```
+
+## Install the PLP
+
+To install the PLP, you can run "git clone" to clone master branch:
+```
 git clone https://github.com/igrins/plp.git
 ```
+or download the most recent tarball of the PLP from [the releases page](https://github.com/igrins/plp/releases).
+
 
 Now go into the PLP directory
 ```
@@ -54,3 +57,30 @@ SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
 ...
 ```
 You can do this by either copying the raw data directly into the "indata" directory, or by creating a symbolic link for each night, or creating a symbolic link for the whole "indata" directory itself.  See https://kb.iu.edu/d/abbe for how to create symbolic links.
+
+## Paths used by the PLP
+
+Every night of IGRINS data is given a `$UTDATE` in the format YYYYMMDD.  So if you took data on March 23, 2020, it would have the UTDATE of 20200323
+
+The PLP uses various directories to store files.  These are stored in the file `recipe.config` as follows
+```
+[DEFAULT]
+MASTER_CAL_DIR=master_calib
+INDATA_PATH=indata/%(UTDATE)s
+OUTDATA_PATH=outdata/%(UTDATE)s
+PRIMARY_CALIB_PATH=calib/primary/%(UTDATE)s
+SECONDARY_CALIB_PATH=calib/secondary/%(UTDATE)s
+QA_PATH=%(OUTDATA_PATH)s/qa
+HTML_PATH=html/%(UTDATE)s
+RECIPE_LOG_PATH=recipe_logs/%(UTDATE)s.recipes
+```
+Typically it's easiest to leave these unchanged, but they can be modified.  The paths the user might be interested in modifying are:
+* `recipe_logs` - Where the files that tell the PLP how to reduce a night are stored
+* `indata` - Where the raw data are stored
+* `outdata` - Where the reduced data are stored
+* `calib/primary` - Where various intermediate calibration data products are stored such as wavelength solutions, order maps, etc.
+
+
+
+
+  The main directories
