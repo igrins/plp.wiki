@@ -58,4 +58,4 @@ Depreciated RECIPE types which are no longer used:
 * THAR - Was used for ThAr arc lamp calibration exposures for wavelength calibration.  Use SKY exposure(s) instead.
 * DARK - Was used for Dark calibration exposures.  Almost never used, except for engineering data.
 
-
+Do you have your recipe log all set up to run a night?  Next go to [instructions on how to run the pipeline.](How-to-run-pipeline)
