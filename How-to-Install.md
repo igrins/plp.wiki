@@ -37,13 +37,40 @@ git clone https://github.com/igrins/plp.git
 or download the most recent tarball of the PLP from [the releases page](https://github.com/igrins/plp/releases).
 
 
+## Paths used by the PLP
+
+
+
+The PLP uses various directories to store files.  The default paths for these directories are stored in the file `recipe.config` as follows
+```
+[DEFAULT]
+MASTER_CAL_DIR=master_calib
+INDATA_PATH=indata/%(UTDATE)s
+OUTDATA_PATH=outdata/%(UTDATE)s
+PRIMARY_CALIB_PATH=calib/primary/%(UTDATE)s
+SECONDARY_CALIB_PATH=calib/secondary/%(UTDATE)s
+QA_PATH=%(OUTDATA_PATH)s/qa
+HTML_PATH=html/%(UTDATE)s
+RECIPE_LOG_PATH=recipe_logs/%(UTDATE)s.recipes
+```
+Typically these paths are left unchanged, but they can be modified.  The paths the user might be interested in modifying are:
+* `recipe_logs` - Where the files that tell the PLP how to reduce a night are stored
+* `indata` - Where the raw data are stored
+* `outdata` - Where the reduced data are stored
+* `calib/primary` - Where various intermediate calibration data products are stored such as wavelength solutions, order maps, etc.
+
+Instead of modifying `recipes.config` the user can also use symbolic links to point to where data are stored.  See https://kb.iu.edu/d/abbe for how to create symbolic links.
+
+Every night of IGRINS data is given a `$UTDATE` in the format YYYYMMDD.  So if you took data on March 23, 2020, it would have the UTDATE of 20200323.  These are used in the `indata`, `outdata`, and `calib` paths.
+
+## Put the raw data in the right place
+
+Now you need to give the PLP access to your IGRINS raw data. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. For example, "indata/20140525" should contain data taken in 2014-05-25.
+
 Now go into the PLP directory
 ```
 cd PLP
 ```
-
-
-Now you need to give the PLP access to your IGRINS raw data. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. For example, "indata/20140525" should contain data taken in 2014-05-25.
 
 ```sh
 > ls indata/20140525
@@ -56,31 +83,4 @@ SDCH_20140525_0002.fits          SDCK_20140525_0005.fits
 SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
 ...
 ```
-You can do this by either copying the raw data directly into the "indata" directory, or by creating a symbolic link for each night, or creating a symbolic link for the whole "indata" directory itself.  See https://kb.iu.edu/d/abbe for how to create symbolic links.
 
-## Paths used by the PLP
-
-Every night of IGRINS data is given a `$UTDATE` in the format YYYYMMDD.  So if you took data on March 23, 2020, it would have the UTDATE of 20200323
-
-The PLP uses various directories to store files.  These are stored in the file `recipe.config` as follows
-```
-[DEFAULT]
-MASTER_CAL_DIR=master_calib
-INDATA_PATH=indata/%(UTDATE)s
-OUTDATA_PATH=outdata/%(UTDATE)s
-PRIMARY_CALIB_PATH=calib/primary/%(UTDATE)s
-SECONDARY_CALIB_PATH=calib/secondary/%(UTDATE)s
-QA_PATH=%(OUTDATA_PATH)s/qa
-HTML_PATH=html/%(UTDATE)s
-RECIPE_LOG_PATH=recipe_logs/%(UTDATE)s.recipes
-```
-Typically it's easiest to leave these unchanged, but they can be modified.  The paths the user might be interested in modifying are:
-* `recipe_logs` - Where the files that tell the PLP how to reduce a night are stored
-* `indata` - Where the raw data are stored
-* `outdata` - Where the reduced data are stored
-* `calib/primary` - Where various intermediate calibration data products are stored such as wavelength solutions, order maps, etc.
-
-
-
-
-  The main directories
