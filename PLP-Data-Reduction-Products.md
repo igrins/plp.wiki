@@ -130,5 +130,6 @@ Below is a list of all the data products from the IGRINS PLP along with descript
 
   * `wvsol.db`
 
+* `plp/calib/secondary/{UTDATE}/FLATSDC_{BAND}_{UTDATE}_{FRAMENO}.flat_deriv.fits`
 
 
