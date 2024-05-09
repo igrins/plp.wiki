@@ -5,6 +5,7 @@ Here is an brief introduction on how to run this pipeline.
    - [[How to install]]
    - [[How to prepare recipe logs]]
    - [[How to run|How to run pipeline]]
+   - [[Reduced Data Products|PLP-Data-Reduction-Products]]
 
 Below gives you an overview of how pipeline works (or should work).
 
