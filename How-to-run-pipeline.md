@@ -186,6 +186,11 @@ Reduce just the H or K band (or both).  Options are `H`, `K`, and `HK`.  By defa
 Reduce just the A or B nod of a target.  The option `--basename-postfix` sets the postfix in the filename of the data reduction products and `--frac-slit` specifies which fraction of the slit is being reduced.  These options could be useful for targets with a bad nod or where you might be worried about variation along the slit, such as for precision RVs.
 
 
+***
+***
+***
+***
+
 ## Old instructions
 ### The instructions below were written for v2 of the IGRINS PLP so might be out of date but are kept here for reference.
 
