@@ -187,7 +187,7 @@ Reduce just the A or B nod of a target.  The option `--basename-postfix` sets th
 
 
 ## Old instructions
-The following instructions below were written for v2 of the IGRINS PLP so might be somewhat out of date but are kept here for reference.
+### The instructions below were written for v2 of the IGRINS PLP so might be out of date but are kept here for reference.
 
 The order of pipeline processing is
 
