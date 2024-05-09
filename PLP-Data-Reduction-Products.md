@@ -48,9 +48,13 @@ Below is a list of all the data products from the IGRINS PLP along with descript
 
   * `flat_normed.fits`
 
-* `plp/outdata/{UTDATE}/
+* `plp/outdata/{UTDATE}/`
 
-  * 
+  * `flexure_H.csv` and `flexure_K.csv`
+
+  * `telluric_shift_H.csv` and `telluric_shift_K.csv`
+
+  * `a0v.db`
 
 * `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
