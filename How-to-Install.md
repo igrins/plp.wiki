@@ -65,7 +65,9 @@ Every night of IGRINS data is given a `$UTDATE` in the format YYYYMMDD.  So if y
 
 ## Put the raw data in the right place
 
-Now you need to give the PLP access to your IGRINS raw data. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. For example, "indata/20140525" should contain data taken in 2014-05-25.
+Now you need to give the PLP access to your IGRINS raw data. The "indata" directory should contain or point to the directory where the rawdata is organized by its UT date. 
+
+For example, "indata/20140525" should contain data taken in 2014-05-25.
 
 Now go into the PLP directory
 ```
