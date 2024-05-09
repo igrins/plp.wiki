@@ -86,3 +86,5 @@ SDCH_20140525_0003.fits          SDCK_20140525_0006.fits
 ...
 ```
 
+Everything installed and raw data in the right place?  Next go to
+[how to prepare recipe logs](How-to-prepare-recipe-logs)
