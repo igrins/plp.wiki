@@ -165,25 +165,29 @@ The recipes for processing standards and science targets, specifically a0v-ab, a
 Must be set if you want to turn on the instrumental flexure correction.  This will attempt to shift the individual exposures in pixel space in the x-direction  to try to keep the OH sky emission lines aligned using the first exposure in the SKY as a reference frame.   We highly recommended you use the flexure correction as it normally reduces "p-cygni" type residuals from sky emission and telluric absorption lines.  You need to run the "flexure-setup"
 
 
-* `--mask-cosmics`
+*`--mask-cosmics`
 
 Turns on cosmic ray correction for each individual exposure using [[astroscrappy|https://astroscrappy.readthedocs.io/en/latest/]].  The parameters used have been specifically tuned for the IGRINS H and K bands to avoid masking bright sky emission lines or the target spectrum itself.  It might not catch all cosmic rays, but it will catch many of the bright ones.  The PLP will attempt to "fill" masked cosmics with data from different exposures of the same nod on a target.  We generally recommend you leave the cosmic ray masking on.  If you require more thorough cosmic ray correction, we recommend you run your own cosmic ray correction on the raw data before reducing the data with the IGRINS PLP.
 
-* `--height-2dspec=100`
+*`--height-2dspec=100`
 
 Sets the height the PLP will interpolate the reduced rectified 2D spectra to in pixels for the spec2d.fits and var2d.fits files found in the "outdata" directory.  This is useful when dealing with extended sources and we recommend you use this option.  100 pixels works well, but other values can be used.
 
-* `-g 101`
+*`-g 101`
 
 Reduce just a single target (line from the recipe file).  The number after `-g` specifies reduce only a single group1 number specified in the group1 column of the recipe log.  This almost always is the first frame number for a target.  In this example, this would reduce only the target starting with frame number 101.
 
-* `-b H`
+*`-b H`
+
 Reduce just the H or K band (or both).  Options are `H`, `K`, and `HK`.  By default the PLP will reduce both the H and K bands, so this option is typically not needed.
 
 *`--basename-postfix="_A" --frac-slit="0,0.5"` and `--basename-postfix="_B" --frac-slit="0.5,1"`
 
 Reduce just the A or B nod of a target.  The option `--basename-postfix` sets the postfix in the filename of the data reduction products and `--frac-slit` specifies which fraction of the slit is being reduced.  These options could be useful for targets with a bad nod or where you might be worried about variation along the slit, such as for precision RVs.
 
+
+## Old instructions
+The following instructions below were written for v2 of the IGRINS PLP so might be somewhat out of date but are kept here for reference.
 
 The order of pipeline processing is
 
