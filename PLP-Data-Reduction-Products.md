@@ -5,10 +5,10 @@ Below is a list of all the data products from the IGRINS PLP along with descript
 * `plp/outdata/{UTDATE}/SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
   * `spec.fits` <br>
-    Extracted 1D spectra.  Columns are x pixel position on the detector and rows are echelle orders.
+    Extracted 1D spectra.  Columns are x pixel position on the detector and rows are echelle orders.  Pixel values are the extracted counts.
 
   * `variance.fits` <br>
-    Variance (1 sigma standard deviation squared) for the extracted 1D spectra.  Columns are x pixel position on the detector and rows are echelle orders.
+    Variance for the extracted 1D spectra.  Columns are x pixel position on the detector and rows are echelle orders.  The pixel values are the extracted detector count variances (one sigma uncertainty squared).
 
   * `sn.fits` <br>
     Signal-to-noise **per resolution element (not pixel!)** for the extracted 1D spectra.  We recommended the user use `.variance.fits` for the uncertainty.  Columns are x pixel position on the detector and rows are echelle orders.
@@ -24,15 +24,15 @@ Below is a list of all the data products from the IGRINS PLP along with descript
     * Ext 5 - A0V_SPEC_VARIANCE - Variance of standard A0V spectrum in Ext 6.  Same as `plp/outdata/{UTDATE}/SDC{BAND}_{UTDATE}_{FRAMENO}.variance.fits`.
 
     * Ext 8 - VEGA_SPEC - Synthetic spectrum of Vega of which is multiplied by the target divided by standard A0V star spectrum in Ext 1.  The vegallpr25.50000resam5 model by R. Kurucz [http://kurucz.harvard.edu/stars.html](http://kurucz.harvard.edu/stars.html).
-    * Ext 9 - SPEC_DIVIDE_CONT - 
-    * Ext 10 - SPEC_DIVIDE_CONT_VARIANCE -
-    * Ext 11 - MASK -
+    * Ext 9 - SPEC_DIVIDE_CONT - Same as Ext 1 but divided by the estimated continuum of the A0V standard star instead of the A0V star spectrum itself.  This leaves the target spectrum roughly relative flux calibrated but NOT telluric corrected.  With some math with other extensions in the spec_a0v.fits file, can be used to recover the fitted continuum to the A0V standard star, just the telluric lines, etc.
+    * Ext 10 - SPEC_DIVIDE_CONT_VARIANCE - Variance for Ext 9.
+    * Ext 11 - MASK - Mask for pixels used in A0V star continuum fit.  A value of 1 means those pixels are below the threshold and not used for the continuum fit.
 
-  * `spec_flattened.fits`
+  * `spec_flattened.fits` - An A0V standard star spectrum (same as found in the `spec.fits` but divided by an estimate of its own continuum.  Useful for getting the telluric absorption.  Columns are x pixel position on the detector and rows are echelle orders.
 
-  * `spec2d.fits`
+  * `spec2d.fits` - 2D spectrum stored as a data-cube of the rectified echelle orders.  X-axis is x pixel across the detector, y-axis is the spatial axis along the IGRINS slit, and the z-axis is the echelle order.  The pixel values are detector counts.
 
-  * `var2d.fits`
+  * `var2d.fits` - 2D variance of the spectrum stored as a data-cube of the rectified echelle orders.  X-axis is x pixel across the detector, y-axis is the spatial axis along the IGRINS slit, and the z-axis is the echelle order.  The pixel values are detector count variances (one sigma uncertainty squared).
 
   * `wvlcor_image.fits`
 
