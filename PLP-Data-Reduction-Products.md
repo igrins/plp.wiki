@@ -28,7 +28,7 @@ Below is a list of all the data products from the IGRINS PLP along with descript
     * Ext 10 - SPEC_DIVIDE_CONT_VARIANCE - Variance for Ext 9.
     * Ext 11 - MASK - Mask for pixels used in A0V star continuum fit.  A value of 1 means those pixels are below the threshold and not used for the continuum fit.
 
-  * `spec_flattened.fits` - An A0V standard star spectrum (same as found in the `spec.fits` but divided by an estimate of its own continuum.  Useful for getting the telluric absorption.  Columns are x pixel position on the detector and rows are echelle orders.
+  * `spec_flattened.fits` - An A0V standard star spectrum (same as found in the `spec.fits`) but divided by an estimate of its own continuum.  Useful for getting the telluric absorption.  Columns are x pixel position on the detector and rows are echelle orders.
 
   * `spec2d.fits` - 2D spectrum stored as a data-cube of the rectified echelle orders.  X-axis is x pixel across the detector, y-axis is the spatial axis along the IGRINS slit, and the z-axis is the echelle order.  The pixel values are detector counts.
 
