@@ -42,7 +42,11 @@ Below is a list of all the data products from the IGRINS PLP along with descript
     * Ext 4 - MASK - Mask for pixels used in distortion correction.
 
 
-  * `debug_image.fits`
+  * `debug_image.fits`<br>
+   Two extension fits file of targets extracted with a "stellar" recipe (e.g. stellar-ab and a0v-ab) showing the following
+stacked the 2D echellogram
+    * Ext 1 - Stacked 2D echellogram of the target.  Similar to `wavecor_image.fits`
+    * Ext 2 - "Synthetic" stacked 2D echellogram of the target where the extracted 1D spectrum is multiplied by the measured slit profile and then painted back onto an array the size of the detector.  Possibly useful for debugging purposes to see uncorrected comics, detector defects, etc.
 
   * `slit_profile.json`
 
