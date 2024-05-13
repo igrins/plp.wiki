@@ -38,14 +38,14 @@ Below is a list of all the data products from the IGRINS PLP along with descript
     Multi-extension fits file of the 2D echellogram which has been distortion corrected.   In practice, this fits file is useful for viewing the stacked 2D echellogram for a target.  The distortion correction straightens out shifts in wavelength along the length of the slit for each order, and is usually small.  See [the explanation of distortion correction](dispersion_calibarion#distortion-correction). 
     * Ext 1 - IMAGE - Distortion corrected 2D echellogram.  Units are counts.  Not that some inter-order pixels are masked.
     * Ext 2 - VARIANCE - Variance on Ext 1.  Units are the square of the 1 sigma uncertainty in the counts.
-    * Ext 3 - PROFILE_MAP - Map showing the x-axis wavelength pixel(?) shift used in the distortion correction.
+    * Ext 3 - PROFILE_MAP - Map showing the x-axis **(wavelength or pixel?)** shift used in the distortion correction.
     * Ext 4 - MASK - Mask for pixels used in distortion correction.
 
 
   * `debug_image.fits`<br>
    Two extension fits file of targets extracted with a "stellar" recipe (e.g. stellar-ab and a0v-ab) showing the following
 stacked the 2D echellogram
-    * Ext 1 - Stacked 2D echellogram of the target.  Similar to `wavecor_image.fits`
+    * Ext 1 - Stacked 2D **(distortion corrected?)** echellogram of the target.  Similar to `wavecor_image.fits`
     * Ext 2 - "Synthetic" stacked 2D echellogram of the target where the extracted 1D spectrum is multiplied by the measured slit profile and then painted back onto an array the size of the detector.  Possibly useful for debugging purposes to see uncorrected comics, detector defects, etc.
 
   * `slit_profile.json`
