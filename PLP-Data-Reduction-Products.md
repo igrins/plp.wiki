@@ -35,13 +35,11 @@ Below is a list of all the data products from the IGRINS PLP along with descript
   * `var2d.fits` - 2D variance of the spectrum stored as a data-cube of the rectified echelle orders.  X-axis is x pixel across the detector, y-axis is the spatial axis along the IGRINS slit, and the z-axis is the echelle order.  The pixel values are detector count variances (one sigma uncertainty squared).
 
   * `wvlcor_image.fits`<br>
-    Multi-extension fits file of the 2D echellogram which has been distortion corrected.  See [the explanation of distortion correction](dispersion_calibarion#distortion-correction)
-
-
-    * Ext 1 - IMAGE -
-    * Ext 2 - VARIANCE - 
-    * Ext 3 - PROFILE_MAP - 
-    * Ext 4 - MASK - 
+    Multi-extension fits file of the 2D echellogram which has been distortion corrected.   In practice, this fits file is useful for viewing the stacked 2D echellogram for a target.  The distortion correction straightens out shifts in wavelength along the length of the slit for each order, and is usually small.  See [the explanation of distortion correction](dispersion_calibarion#distortion-correction). 
+    * Ext 1 - IMAGE - Distortion corrected 2D echellogram.  Units are counts.  Not that some inter-order pixels are masked.
+    * Ext 2 - VARIANCE - Variance on Ext 1.  Units are the square of the 1 sigma uncertainty in the counts.
+    * Ext 3 - PROFILE_MAP - Map showing the x-axis wavelength pixel(?) shift used in the distortion correction.
+    * Ext 4 - MASK - Mask for pixels used in distortion correction.
 
 
   * `debug_image.fits`
