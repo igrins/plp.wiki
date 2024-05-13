@@ -50,13 +50,14 @@ stacked the 2D echellogram
 
   * `slit_profile.json` - Average measured slit profile for a stellar target AB nodded on slit stored as two arrays in a json file.  The array labeled "profile_x" is the fractional distance across the slit, and "profile_y" is the slit profile of the target.  This is the slit profile used for optimal extraction and is [discussed further here](One-dimensional-spectra-extraction).
 
-  * `flat_off.fits`
+  * `flat_off.fits` - Stack of Flat Off exposures.
 
-  * `flat_on.fits`
+  * `flat_on.fits` - Stack of Flat On exposures.
+
+  * `flat_normed.fits` - Flat On stack normalized to its 99th percentile.
 
   * `flat_on.json`
 
-  * `flat_normed.fits`
 
 * `plp/outdata/{UTDATE}/`
 
