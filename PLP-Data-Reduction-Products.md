@@ -61,7 +61,7 @@ stacked the 2D echellogram
 
 * `plp/outdata/{UTDATE}/`
 
-  * `flexure_H.csv` and `flexure_K.csv` - Files that report the measured flexure along the x-axis in pixels per band used in the flexure correction.  The first column is the band H or K, the second column is the individual exposure frame number, and the third column is the measured flexure in pixels.  The flexure is measured by FFT cross correlation of the x position of the OH sky emission ines in an exposure with the first exposure in the recipe log labeled SKY.  Flexure in the K band is typically ~10x larger than the H band, and the K-band flexure can be up to a little over a pixel in extreme cases.  The reduced data are corrected for the flexure reported in these .csv files.
+  * `flexure_H.csv` and `flexure_K.csv` - Files that report the measured flexure along the x-axis in pixels per band used in the flexure correction.  The first column is the band H or K, the second column is the individual exposure frame number, and the third column is the measured flexure in pixels.  The flexure is measured by FFT cross correlation of the x position of the OH sky emission lines in an exposure with the SKY frame.  Flexure in the K band is typically ~10x larger than the H band, and the K-band flexure can be up to a little over a pixel in extreme cases.  The reduced data are corrected for the flexure reported in these .csv files.
 
   * `telluric_shift_H.csv` and `telluric_shift_K.csv`
 
