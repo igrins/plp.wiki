@@ -56,7 +56,7 @@ stacked the 2D echellogram
 
   * `flat_normed.fits` - Flat On stack normalized to its 99th percentile.
 
-  * `flat_on.json`
+  * `flat_on.json` - Debugging output that reports the FWHM of the Flat On background distribution (distribution of background values for all pixels).  Not particularly useful for the user.
 
 
 * `plp/outdata/{UTDATE}/`
