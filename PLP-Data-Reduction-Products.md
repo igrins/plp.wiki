@@ -2,6 +2,12 @@
 
 Below is a list of all the data products from the IGRINS PLP along with descriptions.
 
+
+## Most important data products for the user
+
+These are the data products you will most likely be interested in.
+
+
 * `plp/outdata/{UTDATE}/SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
   * `spec.fits` <br>
@@ -10,8 +16,6 @@ Below is a list of all the data products from the IGRINS PLP along with descript
   * `variance.fits` <br>
     Variance for the extracted 1D spectra.  Columns are x pixel position on the detector and rows are echelle orders.  The pixel values are the extracted detector count variances (one sigma uncertainty squared).
 
-  * `sn.fits` <br>
-    Signal-to-noise **per resolution element (not pixel!)** for the extracted 1D spectra.  We recommended the user use `.variance.fits` for the uncertainty.  Columns are x pixel position on the detector and rows are echelle orders.
 
   * `spec_a0v.fits` <br>
     File that stores many aspects of the 1D spectra in the following extensions.  Columns are x pixel position on the detector and rows are echelle orders.
@@ -28,11 +32,30 @@ Below is a list of all the data products from the IGRINS PLP along with descript
     * Ext 10 - SPEC_DIVIDE_CONT_VARIANCE - Variance for Ext 9.
     * Ext 11 - MASK - Mask for pixels used in A0V star continuum fit.  A value of 1 means those pixels are below the threshold and not used for the continuum fit.
 
-  * `spec_flattened.fits` - An A0V standard star spectrum (same as found in the `spec.fits`) but divided by an estimate of its own continuum.  Useful for getting the telluric absorption.  Columns are x pixel position on the detector and rows are echelle orders.
+
 
   * `spec2d.fits` - 2D spectrum stored as a data-cube of the rectified echelle orders.  X-axis is x pixel across the detector, y-axis is the spatial axis along the IGRINS slit, and the z-axis is the echelle order.  The pixel values are detector counts.
 
   * `var2d.fits` - 2D variance of the spectrum stored as a data-cube of the rectified echelle orders.  X-axis is x pixel across the detector, y-axis is the spatial axis along the IGRINS slit, and the z-axis is the echelle order.  The pixel values are detector count variances (one sigma uncertainty squared).
+
+
+* `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.`
+
+  * `wvsol_v1.fits` - The night's wavelength solution determined from the OH sky emission lines.  Columns are x pixel position on the detector and rows are echelle orders.  The pixel values are wavelength in microns.  
+
+## Additional Data Reduction Products
+
+The PLP generates many additional data products that might be useful for advance users or for debugging.
+
+* `plp/outdata/{UTDATE}/SDC{BAND}_{UTDATE}_{FRAMENO}.`
+
+
+  * `sn.fits` <br>
+    Signal-to-noise **per resolution element (not pixel!)** for the extracted 1D spectra.  We recommended the user use `.variance.fits` for the uncertainty.  Columns are x pixel position on the detector and rows are echelle orders.
+
+
+  * `spec_flattened.fits` - An A0V standard star spectrum (same as found in the `spec.fits`) but divided by an estimate of its own continuum.  Useful for getting the telluric absorption.  Columns are x pixel position on the detector and rows are echelle orders.
+
 
   * `wvlcor_image.fits`<br>
     Multi-extension fits file of the 2D echellogram which has been distortion corrected.   In practice, this fits file is useful for viewing the stacked 2D echellogram for a target.  The distortion correction straightens out shifts in wavelength along the length of the slit for each order, and is usually small.  See [the explanation of distortion correction](dispersion_calibarion#distortion-correction). 
@@ -69,7 +92,6 @@ stacked the 2D echellogram
 
 * `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
-  * `wvsol_v1.fits`
 
   * `wvlsol_v1.json`
 
