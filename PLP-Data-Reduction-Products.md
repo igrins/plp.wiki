@@ -86,9 +86,9 @@ stacked the 2D echellogram
 
   * `flexure_H.csv` and `flexure_K.csv` - Files that report the measured flexure along the x-axis in pixels per band used in the flexure correction.  The first column is the band H or K, the second column is the individual exposure frame number, and the third column is the measured flexure in pixels.  The flexure is measured by FFT cross correlation of the x position of the OH sky emission lines in an exposure with the SKY frame.  Flexure in the K band is typically ~10x larger than the H band, and the K-band flexure can be up to a little over a pixel in extreme cases.  The reduced data are corrected for the flexure reported in these .csv files.
 
-  * `telluric_shift_H.csv` and `telluric_shift_K.csv`
+  * `telluric_shift_H.csv` and `telluric_shift_K.csv` - Files that report a measured shift along the x-axis in pixels per band that might arise from point continuum source targets (e.g. stars) not being centered on the slit through their entire observation.   This can occur during poor guiding or in high winds shaking the telescope.  This is done by cross correlating a few orders with a lot of telluric absorption lines using the same methods we use to measure flexure. The issue is rare but these files can be checked if you notice bad telluric correction residuals.
 
-  * `a0v.db`
+  * `a0v.db` - Database used by PLP to save which files correspond to A0V standard stars.
 
 * `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
