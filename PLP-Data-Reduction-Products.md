@@ -93,9 +93,9 @@ stacked the 2D echellogram
 * `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
 
-  * `wvlsol_v1.json`
+  * `wvlsol_v1.json` - JSON file that stores the wavelength solution in microns for the x-pixel position on the detector in each order.  Same information as `wvlsol_v1.fits`.
 
-  * `wavelength_map.fits`
+  * `wavelength_map.fits` - 2D echellogram wavelength solution.  Gives the wavelength in microns for each pixel on the detector where an order falls.  Possibly useful for forward modeling 2D spectra.
 
   * `fixed_pixels.json`
 
