@@ -2,8 +2,7 @@
 
 We highly recommend using Anaconda (https://anaconda.org) and the channel conda-forge for managing python and packages. For running the PLP, you can create a seperate conda enviroment but it is not a requirement.
 
-**The IGRINS pipeline version v3.0.0 and above runs in Python <= 3.11 and is currently incompatible with python 3.12.**  
-The PLP runs in Linux or MacOS, but but might be installable in Windows (let us know if you get it running).   Install python 3.11 and the latest version of the python dependencies below.
+The PLP runs in Linux or MacOS, but but might be installable in Windows (let us know if you get it running).   Install the latest version of python 3 and the latest version of the python dependencies below.
 
 The PLP has the following python dependencies:
 
@@ -17,7 +16,7 @@ The PLP has the following python dependencies:
 
 After installing Anaconda, below is an example of the commands you want to type into the terminal to create the a python environment (here called igrins-plp-env), install the various python dependencies
 ```
-conda create --name igrins-plp-env --channel=conda-forge python=3.11
+conda create --name igrins-plp-env --channel=conda-forge
 conda activate igrins-plp-env
 conda install numpy
 conda install scipy
