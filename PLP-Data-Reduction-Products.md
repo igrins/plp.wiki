@@ -97,9 +97,16 @@ stacked the 2D echellogram
 
   * `wavelength_map.fits` - 2D echellogram wavelength solution.  Gives the wavelength in microns for each pixel on the detector where an order falls.  Possibly useful for forward modeling 2D spectra.
 
-  * `fixed_pixels.json`
+  * `fitted_pixels.json` - Stores a table about the OH lines and the fit for the wavelength solution.  Each entry in the table appears to be for an OH line used for the fit.  The table has the following columns: ['slit_center',
+ 'kind',
+ 'order',
+ 'wavelength',
+ 'd_cent',
+ 'cent_pixel0',
+ 'pixels',
+ 'params']
 
-  * `order_map_masked.fits`
+  * `order_map_masked.fits` - 2D echellogram map of the individual order numbers showing which pixels correspond to which order.  Inter-order pixels are given a value of zero.
 
   * `slitoffsset_map.fits`
 
