@@ -108,11 +108,11 @@ stacked the 2D echellogram
 
   * `order_map_masked.fits` - 2D echellogram map of the individual order numbers showing which pixels correspond to which order.  Inter-order pixels are given a value of zero.
 
-  * `slitoffsset_map.fits`
+  * `slitoffsset_map.fits` - 2D echellogram map of the pixel shift in the x direction of the slit compared to the slit center along a column in an order.  This is the "tilt" of the slit on the echellogram.
 
-  * `slitpos_map.fits`
+  * `slitpos_map.fits` - 2D echellogram map of the distance along the spatial axis of the slit, from 0 to 1 for each order.
 
-  * `volumefit_coeffs.json`
+  * `volumefit_coeffs.json` - JSON file that stores information about the distortion solution (slit position and offset on the echellogram) in a table with the following columns: ['pixel', 'order', 'slit', 'coeffs']
 
 
 * `plp/calib/primary/{UTDATE}/FLAT_SDC{BAND}_{UTDATE}_{FRAMENO}.`
