@@ -117,13 +117,13 @@ stacked the 2D echellogram
 
 * `plp/calib/primary/{UTDATE}/FLAT_SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
-  * `bias_mask.fits`
+  * `bias_mask.fits` - 2D echellogram flat threshold and order mask.  Regions in orders on the detector where the flat is bright above a threshold.  Useful for isolating order or inter-order pixels on the 2D echellogram where data actually are.
 
-  * `flat_off_bg.fits`
+  * `flat_off_bg.fits` - 2D echellogram estimate of the background in the Flat Off exposures.  
 
-  * `hotpix_mask.fits`
+  * `hotpix_mask.fits` - 2D echellogram mask for hot (bright) pixels on the detectors.  This mask is applied to almost all data.  Determined by finding bright pixels in the Flat Off exposures.
 
-  * `centroid_solutions.json`
+  * `centroid_solutions.json` 
 
   * `centroids.json`
 
