@@ -123,9 +123,9 @@ stacked the 2D echellogram
 
   * `hotpix_mask.fits` - 2D echellogram mask for hot (bright) pixels on the detectors.  This mask is applied to almost all data.  Determined by finding bright pixels in the Flat Off exposures.
 
-  * `centroid_solutions.json` 
+  * `centroid_solutions.json` - JSON file storing polynomial solutions to the bottom and top trace edge trace centroids of the orders from the flat field. The centroids are determined from edge finding using the derivative of the flat.
 
-  * `centroids.json`
+  * `centroids.json` - JSON file storing the top and bottom centroids of each order determined from the derivative of the flat.  These centroids are used to calculate the polynomial solution to determine the traces that define the edges of the orders.  The `centroid_solutions.json` file reports the polynomial fits to the values stored here.
 
   * `deadpix_mask.fits`
 
