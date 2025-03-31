@@ -10,8 +10,7 @@
 # IGRINS-2 at Gemini-North Pipeline
 
    - [[How to install|https://github.com/igrins/plp/wiki/IGRINS%E2%80%902:-How-to-install]]
-   - How to obtain data from the Gemini Archive
-   - How to create the data log
+   - [[How to download and process the raw data from the Gemini Archive|https://github.com/igrins/plp/wiki/IGRINS-2:-Download-and-process-the-raw-data]]
    - How to prepare recipe logs
    - How to run|How to run pipeline
    - Reduced Data Products|PLP-Data-Reduction-Products
