@@ -1,8 +1,8 @@
 ## Python requirements
 
-We highly recommend using Anaconda (https://anaconda.org) and the channel conda-forge for managing python and packages. For running the PLP, you can create a seperate conda enviroment but it is not a requirement.
+We highly recommend using Anaconda (https://anaconda.org) and the channel conda-forge for managing python and packages. For running the Pipeline, you can create a seperate conda enviroment but it is not a requirement.
 
-The PLP runs in Linux or MacOS, but but might be installable in Windows (let us know if you get it running).   Install the latest version of python 3 and the latest version of the python dependencies below.
+The Pipeline runs in Linux or MacOS, but but might be installable in Windows (let us know if you get it running).   Install the latest version of python 3 and the latest version of the python dependencies below.
 
 The PLP has the following python dependencies:
 
@@ -41,7 +41,7 @@ git clone -b igrins2 https://github.com/igrins/plp.git
 ## Paths used by the Pipeline
 
 
-The PLP uses various directories to store files.  The default paths for these directories are stored in the file `recipe.config` as follows
+The Pipeline uses various directories to store files.  The default paths for these directories are stored in the file `recipe.config` as follows
 ```
 [DEFAULT]
 MASTER_CAL_DIR=master_calib
