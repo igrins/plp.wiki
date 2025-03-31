@@ -29,7 +29,7 @@ You can download the data wherever you want.  An example might be to create a di
 
 # Unbundle MEF
 
-The raw data is downloaded is in the MEF format with a filename like `N20240429S0204.fits` and needs to be converted into a format the Pipeline can use.  You will use the `mef_extract.py` script.
+The raw data is downloaded from the Gemini Archive in the MEF format with a filename like `N20240429S0204.fits`.  The MEF format combines both the H- and K-band exposures for a given obsnumber.  These exposures need to be separated and to be converted into a format the Pipeline can use.  You will use the `mef_extract.py` script to do this.
 
 Open a terminal and go to your main Pipeline directory
 
