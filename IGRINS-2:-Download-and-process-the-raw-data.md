@@ -117,5 +117,43 @@ It appears the H and K band FLAT ONs are not part of distinct sets of FLAT ONs f
 If this occurs you could possibly copy flats from an adjacent night, or you can
 try to disable flat matching using the `--disable-match-flats` argument.  Beware that running with `--disable-match-flats` assumes that the H- and K-band flats have the same obsnumbers, and you don't want to run it normally.  Ask someone for help if you do not know what this means.
 ```
-python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425 --disable-match-flats
+> python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425 --disable-match-flats
+```
+
+# Create the data logs
+
+Construct a log of all the raw data in a night from the FITS headers.  This is later used by the Pipeline to identity what each exposure is for being processed by the Pipeline recipes.  Run the following script on each night.
+
+```
+> python mk_dtlog.py 20240425
+```
+This will make the file `indata/20240425/IGRINS_DT_Log_20240425-1_H.txt`.  Opening it up and you will see something like this that lists every exposure in a night:
+```
+IGRINS Observation Log - H band
+FILENAME,OBSTIME,GROUP1,GROUP2,OBJNAME,OBJTYPE,FRAMETYPE,EXPTIME,ROTPA,RA,DEC,AM
+SDCH_20250109_0053.fits,02:22:06.27,1,1,Dark,DARK,-,23.45,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0055.fits,02:28:11.29,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0056.fits,02:28:36.93,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0057.fits,02:29:02.26,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0058.fits,02:29:27.74,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0059.fits,02:29:53.13,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0060.fits,02:30:18.63,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0061.fits,02:30:43.99,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0062.fits,02:31:09.57,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0063.fits,02:31:34.87,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0064.fits,02:32:00.45,1,1,GCALflat,FLAT,OFF,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0065.fits,02:32:32.71,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0066.fits,02:32:58.30,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0067.fits,02:33:23.71,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0068.fits,02:33:49.25,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0069.fits,02:34:14.60,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0070.fits,02:34:40.11,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0071.fits,02:35:05.54,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0072.fits,02:35:31.14,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0073.fits,02:35:56.53,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0074.fits,02:36:22.40,1,1,GCALflat,FLAT,ON,6.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0075.fits,02:36:54.42,1,1,GCALflat,FLAT,OFF,30.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0076.fits,02:38:12.58,1,1,GCALflat,FLAT,OFF,30.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0077.fits,02:39:31.10,1,1,GCALflat,FLAT,OFF,30.0,-9999.00,00:00:00.000,00:00:00.00,1.00
+SDCH_20250109_0078.fits,02:40:49.28,1,1,GCALflat,FLAT,OFF,30.0,-9999.00,00:00:00.000,00:00:00.00,1.00
 ```
