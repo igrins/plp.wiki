@@ -1,6 +1,8 @@
+
+**NOTE: Some of the descriptions below out of date but kept here for informational purposes.  Please contact a member of the IGRINS Team for the latest information.**
+
 Below gives you an overview of how pipeline works (or should work).  
 
-**WARNING: Some of these descriptions are out of date but kept here for informational purposes.  Please contact a member of the IGRINS Team for the latest information.**
 
 1. Preprocessing
    1. [[Readout Pattern|readout_pattern]]
