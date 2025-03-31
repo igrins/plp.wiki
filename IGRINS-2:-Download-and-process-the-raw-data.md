@@ -45,8 +45,41 @@ html						notebooks					run_no_flexure_correction.sh
 igr_pipe.py					outdata						tests
 igrins						plp.wiki					utils
 ```
+See what the data for a night looks after it has been downlaoded from the archive.
+```
+> ls data_from_archive/20250109
+N20250109S0053.fits.bz2	N20250109S0082.fits.bz2	N20250109S0147.fits.bz2	N20250109S0175.fits.bz2	N20250109S0203.fits.bz2	N20250109S0231.fits.bz2	N20250109S0259.fits.bz2
+N20250109S0055.fits.bz2	N20250109S0083.fits.bz2	N20250109S0148.fits.bz2	N20250109S0176.fits.bz2	N20250109S0204.fits.bz2	N20250109S0232.fits.bz2	N20250109S0260.fits.bz2
+N20250109S0056.fits.bz2	N20250109S0084.fits.bz2	N20250109S0149.fits.bz2	N20250109S0177.fits.bz2	N20250109S0205.fits.bz2	N20250109S0233.fits.bz2	N20250109S0261.fits.bz2
+N20250109S0057.fits.bz2	N20250109S0085.fits	N20250109S0150.fits.bz2	N20250109S0178.fits.bz2	N20250109S0206.fits.bz2	N20250109S0234.fits.bz2	N20250109S0262.fits.bz2
+N20250109S0058.fits.bz2	N20250109S0085.fits.bz2	N20250109S0151.fits.bz2	N20250109S0179.fits.bz2	N20250109S0207.fits.bz2	N20250109S0235.fits.bz2	N20250109S0263.fits.bz2
+N20250109S0059.fits.bz2	N20250109S0086.fits.bz2	N20250109S0152.fits.bz2	N20250109S0180.fits.bz2	N20250109S0208.fits.bz2	N20250109S0236.fits.bz2	N20250109S0264.fits.bz2
+N20250109S0060.fits.bz2	N20250109S0087.fits.bz2	N20250109S0153.fits.bz2	N20250109S0181.fits.bz2	N20250109S0209.fits.bz2	N20250109S0237.fits.bz2	N20250109S0265.fits.bz2
+N20250109S0061.fits.bz2	N20250109S0088.fits.bz2	N20250109S0154.fits.bz2	N20250109S0182.fits.bz2	N20250109S0210.fits.bz2	N20250109S0238.fits.bz2	N20250109S0266.fits.bz2
+N20250109S0062.fits.bz2	N20250109S0089.fits.bz2	N20250109S0155.fits.bz2	N20250109S0183.fits.bz2	N20250109S0211.fits.bz2	N20250109S0239.fits.bz2	N20250109S0267.fits.bz2
+N20250109S0063.fits.bz2	N20250109S0090.fits.bz2	N20250109S0156.fits.bz2	N20250109S0184.fits.bz2	N20250109S0212.fits.bz2	N20250109S0240.fits.bz2	N20250109S0268.fits.bz2
+N20250109S0064.fits.bz2	N20250109S0091.fits.bz2	N20250109S0157.fits.bz2	N20250109S0185.fits.bz2	N20250109S0213.fits.bz2	N20250109S0241.fits.bz2	N20250109S0269.fits.bz2
+N20250109S0065.fits.bz2	N20250109S0092.fits.bz2	N20250109S0158.fits.bz2	N20250109S0186.fits.bz2	N20250109S0214.fits.bz2	N20250109S0242.fits.bz2	N20250109S0270.fits.bz2
+N20250109S0066.fits.bz2	N20250109S0093.fits.bz2	N20250109S0159.fits.bz2	N20250109S0187.fits.bz2	N20250109S0215.fits.bz2	N20250109S0243.fits.bz2	N20250109S0271.fits.bz2
+N20250109S0067.fits.bz2	N20250109S0094.fits.bz2	N20250109S0160.fits.bz2	N20250109S0188.fits.bz2	N20250109S0216.fits.bz2	N20250109S0244.fits.bz2	N20250109S0272.fits.bz2
+N20250109S0068.fits.bz2	N20250109S0097.fits.bz2	N20250109S0161.fits.bz2	N20250109S0189.fits.bz2	N20250109S0217.fits.bz2	N20250109S0245.fits.bz2	N20250109S0273.fits.bz2
+N20250109S0069.fits.bz2	N20250109S0098.fits.bz2	N20250109S0162.fits.bz2	N20250109S0190.fits.bz2	N20250109S0218.fits.bz2	N20250109S0246.fits.bz2	N20250109S0274.fits.bz2
+N20250109S0070.fits.bz2	N20250109S0135.fits.bz2	N20250109S0163.fits.bz2	N20250109S0191.fits.bz2	N20250109S0219.fits.bz2	N20250109S0247.fits.bz2	N20250109S0275.fits.bz2
+N20250109S0071.fits.bz2	N20250109S0136.fits.bz2	N20250109S0164.fits.bz2	N20250109S0192.fits.bz2	N20250109S0220.fits.bz2	N20250109S0248.fits.bz2	N20250109S0276.fits.bz2
+N20250109S0072.fits.bz2	N20250109S0137.fits.bz2	N20250109S0165.fits.bz2	N20250109S0193.fits.bz2	N20250109S0221.fits.bz2	N20250109S0249.fits.bz2	N20250109S0277.fits.bz2
+N20250109S0073.fits.bz2	N20250109S0138.fits.bz2	N20250109S0166.fits.bz2	N20250109S0194.fits.bz2	N20250109S0222.fits.bz2	N20250109S0250.fits.bz2	N20250109S0278.fits.bz2
+N20250109S0074.fits.bz2	N20250109S0139.fits.bz2	N20250109S0167.fits.bz2	N20250109S0195.fits.bz2	N20250109S0223.fits.bz2	N20250109S0251.fits.bz2	N20250109S0279.fits.bz2
+N20250109S0075.fits.bz2	N20250109S0140.fits.bz2	N20250109S0168.fits.bz2	N20250109S0196.fits.bz2	N20250109S0224.fits.bz2	N20250109S0252.fits.bz2	N20250109S0280.fits.bz2
+N20250109S0076.fits.bz2	N20250109S0141.fits.bz2	N20250109S0169.fits.bz2	N20250109S0197.fits.bz2	N20250109S0225.fits.bz2	N20250109S0253.fits.bz2	N20250109S0281.fits.bz2
+N20250109S0077.fits.bz2	N20250109S0142.fits.bz2	N20250109S0170.fits.bz2	N20250109S0198.fits.bz2	N20250109S0226.fits.bz2	N20250109S0254.fits.bz2
+N20250109S0078.fits.bz2	N20250109S0143.fits.bz2	N20250109S0171.fits.bz2	N20250109S0199.fits.bz2	N20250109S0227.fits.bz2	N20250109S0255.fits.bz2
+N20250109S0079.fits.bz2	N20250109S0144.fits.bz2	N20250109S0172.fits.bz2	N20250109S0200.fits.bz2	N20250109S0228.fits.bz2	N20250109S0256.fits.bz2
+N20250109S0080.fits.bz2	N20250109S0145.fits.bz2	N20250109S0173.fits.bz2	N20250109S0201.fits.bz2	N20250109S0229.fits.bz2	N20250109S0257.fits.bz2
+N20250109S0081.fits.bz2	N20250109S0146.fits.bz2	N20250109S0174.fits.bz2	N20250109S0202.fits.bz2	N20250109S0230.fits.bz2	N20250109S0258.fits.bz2
+```
 
-See what the mef_extract.py script does
+
+See what the mef_extract.py script does.
 ```
 > python mef_extract.py
 usage: mef_extract.py [-h] [--mefdir MEFDIR] [--outdir OUTDIR] [--disable-match-flats] ut_date
@@ -76,6 +109,13 @@ Run the `mef_extract.py` script for each night. This will take a few minutes to 
 ```
 > python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425
 ```
-Normally the script will properly account for the flats taken each night.  There should be 30 flat exposures" 10 flat offs, 10 flat ons for the H-band, and 10 flat ons for the K-band.  If the wrong number of flats were taken, you might see a message that says:
+Normally the script will properly account for the flats taken each night.  There should be 30 flat exposures" 10 flat offs, 10 flat ons for the H-band, and 10 flat ons for the K-band.  The script `mef_extract.py` will try to match the obsnumbers of the separate H- and K-band flat ons since the Pipeline assumes each exposure is taken both in the H- and K-band.  If the wrong number of flats were taken, you might see a message that says:
+```
+It appears the H and K band FLAT ONs are not part of distinct sets of FLAT ONs for each band.  Will not modify FLAT ONs  Use the argument --disable-match-flats to turn flat matching off.
 ```
 
+If this occurs you could possibly copy flats from an adjacent night, or you can
+try to disable flat matching using the `--disable-match-flats` argument.  Beware that running with `--disable-match-flats` assumes that the H- and K-band flats have the same obsnumbers, and you don't want to run it normally.  Ask someone for help if you do not know what this means.
+```
+python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425 --disable-match-flats
+```
