@@ -9,7 +9,7 @@
 
 # IGRINS-2 at Gemini-North Pipeline
 
-   - How to install
+   - [[How to install|IGRINS%E2%80%902:-How-to-install]]
    - How to obtain data from the Gemini Archive
    - How to create the data log
    - How to prepare recipe logs
