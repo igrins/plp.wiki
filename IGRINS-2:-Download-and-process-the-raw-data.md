@@ -3,14 +3,13 @@
 All the IGRINS-2 raw data is stored in the Gemini Archive (https://archive.gemini.edu).  If you have not done so, create an account and make sure it is tied to your Program ID(s).  
 
 Set the following:
-* Program ID or Date.  Note you can input a range of dates.
+* Program ID or Date.  Note you can input a range of dates.  We recommend searching by each date for your program individually since calibrations are per night and nights are reduced by the Pipeline separately.  Under Date, set UTC to Night and search for and download each night separately.
 * Instrument: IGRINS-2
 * Processing: Raw Data
 
 ![geminiarchive1](https://github.com/user-attachments/assets/0530693c-f9d4-44ad-b6c3-57061a01cc6d)
 
 
-We recommend searching by each date for your program individually since calibrations are per night and nights are reduced by the Pipeline separately.  Under Date, set UTC to Night and search for and download each night separately.
 
 You will see a list of many exposures appear.  
 There are two calibrations you need to download: the blank sky and the flats.
