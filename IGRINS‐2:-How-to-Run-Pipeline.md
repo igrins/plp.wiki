@@ -106,6 +106,20 @@ DONE RUNNING
 
 Here we will explain each step in running the pipeline, using the "run.sh" script as our guide.
 
+### Options
+
+There are a few options the user can set at the top of the script
+
+```
+USER=Default #Name of user running script, will be passed to FTIS headers
+VERSION=igrins-2_v3.1 #Version of PLP being used to run script, will be passed to FTIS headers
+SLIT_PROFILE_METHOD=column #Method for determining slit profile for optimal extraction, column=use running median per column across detector (new method, default),  full=use single median profile across entire detector (old method, might be needed for very low SNR targets)
+```
+* `User` is the name of who is running the Pipeline that gets propagated to the FITS headers for the reduced data products.  Should be changed to whoever is running the Pipeline.
+* `VERSION` is the software release version of the Pipeline being run, and is propagated to the FITS headers of the reduced data products.  The user should not change this unless they are running a custom modified version of the Pipeline.
+* `SLIT_PROFILE_METHOD` tells the Pipeline which slit profile type to use when running optimal extraction for the STELLAR recipes to generate the 1D spectrum (the spec.fits files).  The default is "column" where the profile is determined column by column across the detector with a running median.  This accounts for variations in the profile across the detector especially near order edges, but requires more signal-to-noise from the target.
+The other option is "full" where median profile will be constructed across the entire detector.  This is the old method, and might be needed if the targets are low signal-to-noise, but does not account for variation in the profile across the detector.  If you the continuum flux from order to order not lining up at the order edges, we recommend "column," but if you don't care too much about your flux calibration and are working with low signal-to-noise point source targets, you can try "full" to see if this results in better 1D extractions.
+
 ### Clean up previous files
 
 The "run.sh" script will start by trying to remove any previous data reduction products for the night you are running with the following:
@@ -150,20 +164,18 @@ This runs the second iteration on the wavelength solution using the OH sky emiss
 
 This step reduces the A0V standard star observations used for telluric correction and flux calibration.  Generally each science target will have an associated standard star at a similar airmass.  These are normally observed nodded on the slit but can be observed nodded off the slit.  The PLP will treat all these as stellar sources and use optimal extraction for the 1D spectra.
 ```
-> python ./igr_pipe.py a0v-ab $UTDATE --correct-flexure --mask-cosmics #Reduce A0V standard star data
-> python ./igr_pipe.py a0v-onoff $UTDATE --correct-flexure --mask-cosmics
+python ./igr_pipe.py a0v-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD #Reduce A0V standard star data
+python ./igr_pipe.py a0v-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD
 ```
 
 ### Process science targets
 
 These recipes will reduce the various science targets.  These include stellar (point) and extended (nebular) sources, both nodded on slit (ab) and off slit (onoff).
 ```
-python ./igr_pipe.py stellar-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce stellar sources nod on slit
-python ./igr_pipe.py stellar-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce stellar sources nod off 
-slit
-python ./igr_pipe.py extended-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce extended sources nod on slit
-python ./igr_pipe.py extended-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics #Reduce extended sources not off 
-slit
+python ./igr_pipe.py stellar-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD #Reduce stellar sources nod on slit
+python ./igr_pipe.py stellar-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD #Reduce stellar sources nod off slit
+python ./igr_pipe.py extended-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION #Reduce extended sources nod on slit
+python ./igr_pipe.py extended-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION #Reduce extended sources not off slit
 ```
 
 ## Standard star and science target recipe options
