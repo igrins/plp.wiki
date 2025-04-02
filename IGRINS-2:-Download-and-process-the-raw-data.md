@@ -125,7 +125,7 @@ try to disable flat matching using the `--disable-match-flats` argument.  Beware
 Construct a log of all the raw data in a night from the FITS headers.  This is later used by the Pipeline to identity what each exposure is for being processed by the Pipeline recipes.  Run the following script on each night.
 
 ```
-> python mk_dtlog.py 20240425
+> python make_dtlog.py 20240425
 ```
 This will make the file `indata/20240425/IGRINS_DT_Log_20240425-1_H.txt`.  Opening it up and you will see something like this that lists every exposure in a night:
 ```
