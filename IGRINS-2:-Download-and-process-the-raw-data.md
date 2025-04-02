@@ -107,7 +107,7 @@ The Pipeline reads in the converted raw data from the `indata` directory.  Make 
 
 Run the `mef_extract.py` script for each night. This will take a few minutes to run.
 ```
-> python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425
+> python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425 20240425
 ```
 Normally the script will properly account for the flats taken each night.  There should be 30 flat exposures" 10 flat offs, 10 flat ons for the H-band, and 10 flat ons for the K-band.  The script `mef_extract.py` will try to match the obsnumbers of the separate H- and K-band flat ons since the Pipeline assumes each exposure is taken both in the H- and K-band.  If the wrong number of flats were taken, you might see a message that says:
 ```
@@ -117,7 +117,7 @@ It appears the H and K band FLAT ONs are not part of distinct sets of FLAT ONs f
 If this occurs you could possibly copy flats from an adjacent night, or you can
 try to disable flat matching using the `--disable-match-flats` argument.  Beware that running with `--disable-match-flats` assumes that the H- and K-band flats have the same obsnumbers, and you don't want to run it normally.  Ask someone for help if you do not know what this means.
 ```
-> python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425 --disable-match-flats
+> python mef_extract.py --mefdir data_from_archive/20240425 --outdir indata/20240425 --disable-match-flats 20240425
 ```
 
 # Create the data logs
