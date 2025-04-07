@@ -13,4 +13,4 @@
    - [[How to download and process the raw data from the Gemini Archive|https://github.com/igrins/plp/wiki/IGRINS-2:-Download-and-process-the-raw-data]]
    - [[How to prepare recipe logs]] (currently the same procedure for both IGRINS and IGRINS-2)
    - How to run|How to run pipeline
-   - Reduced Data Products|PLP-Data-Reduction-Products
+   - [[Reduced Data Products|https://github.com/igrins/plp/wiki/IGRINS%E2%80%902-Pipeline-Data-Reduction-Products]]
