@@ -127,11 +127,11 @@ stacked the 2D echellogram
 
   * `centroids.json` - JSON file storing the top and bottom centroids of each order determined from the derivative of the flat.  These centroids are used to calculate the polynomial solution to determine the traces that define the edges of the orders.  The `centroid_solutions.json` file reports the polynomial fits to the values stored here.
 
-  * `deadpix_mask.fits`
+  * `deadpix_mask.fits` - 2D echellogram mask that identifies locations of dead pixels.  The dead pixels are determined from the Flats where the normalized flux is below a threshold of 0.6 or strays significantly from the norm of 1.
 
-  * `flat_bpixed.fits`
+  * `flat_bpixed.fits` - 2D echellogram of the stacked Flats with bad pixels masked as nans.
 
-  * `flat_mask.fits`
+  * `flat_mask.fits` - 2D echellogram mask showing where a significant amount of light from the flat lamp falls on the echellogram.
 
 * `plp/calib/primary/{UTDATE}/ORDERFLAT_SDC{BAND}_{UTDATE}_{FRAMENO}.`
 
