@@ -6,7 +6,7 @@ Below is a list of the data products from the IGRINS-2 Pipeline along with descr
 ## Main reduced data products
 
 These are the main reduced data products created by the IGRINS-2 Pipeline, and found in the [[Gemini Archive|https://archive.gemini.edu]].
-There are three main reduced data product FITS files: the spec.fits, spec2d.fits, and spec_a0v.fits files.  The primary FITS header is stored in Extension 0 and contains most of the important header keywords.  Subsequent FITS extensions store the data.  The descriptive name of each extension is found in the EXTDESC keyword.
+There are three main reduced data product FITS files: the spec.fits, spec2d.fits, and spec_a0v.fits files.  The primary FITS header is stored in Extension 0 and contains most of the important header keywords.  Subsequent FITS extensions store the data.  The descriptive name of each extension is found in the EXTDESC header keyword.
   
 
 * `plp/outdata/{UTDATE}/N{UTDATE}S{OBSNO}_{BAND}.`
@@ -45,13 +45,13 @@ There are three main reduced data product FITS files: the spec.fits, spec2d.fits
 
 ## Additional Data Reduction Products [TO BE UPDATED]
 
-* `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.`
+* `plp/calib/primary/{UTDATE}/SKY_N{UTDATE}S{OBSNO}_{BAND}.`
 
   * `wvsol_v1.fits` - The night's wavelength solution determined from the OH sky emission lines.  Columns are x pixel position on the detector and rows are echelle orders.  The pixel values are wavelength in microns. 
 
 The PLP generates many additional data products that might be useful for advance users or for debugging.
 
-* `plp/outdata/{UTDATE}/SDC{BAND}_{UTDATE}_{FRAMENO}.`
+* `plp/outdata/{UTDATE}/N{UTDATE}S{OBSNO}_{BAND}.`
 
 
   * `sn.fits` <br>
@@ -94,7 +94,7 @@ stacked the 2D echellogram
 
   * `a0v.db` - Database used by PLP to save which files correspond to A0V standard stars.
 
-* `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.`
+* `plp/calib/primary/{UTDATE}/N{UTDATE}S{OBSNO}_{BAND}.`
 
 
   * `wvlsol_v1.json` - JSON file that stores the wavelength solution in microns for the x-pixel position on the detector in each order.  Same information as `wvlsol_v1.fits`.
@@ -119,7 +119,7 @@ stacked the 2D echellogram
   * `volumefit_coeffs.json` - JSON file that stores information about the distortion solution (slit position and offset on the echellogram) in a table with the following columns: ['pixel', 'order', 'slit', 'coeffs']
 
 
-* `plp/calib/primary/{UTDATE}/FLAT_SDC{BAND}_{UTDATE}_{FRAMENO}.`
+* `plp/calib/primary/{UTDATE}/FLAT_N{UTDATE}S{OBSNO}_{BAND}.`
 
   * `bias_mask.fits` - 2D echellogram flat threshold and order mask.  Regions in orders on the detector where the flat is bright above a threshold.  Useful for isolating order or inter-order pixels on the 2D echellogram where data actually are.
 
@@ -137,14 +137,14 @@ stacked the 2D echellogram
 
   * `flat_mask.fits`
 
-* `plp/calib/primary/{UTDATE}/ORDERFLAT_SDC{BAND}_{UTDATE}_{FRAMENO}.`
+* `plp/calib/primary/{UTDATE}/ORDERFLAT_N{UTDATE}S{OBSNO}_{BAND}.`
 
   * `.fits`
 
   * `.json`
 
 
-* `plp/calib/primary/{UTDATE}/SDC{BAND}_{UTDATE}_{FRAMENO}.`
+* `plp/calib/primary/{UTDATE}/N{UTDATE}S{OBSNO}_{BAND}.`
 
   * `sky_flexcorr.fits`
 
@@ -174,5 +174,5 @@ stacked the 2D echellogram
 
   * `wvsol.db`
 
-* `plp/calib/secondary/{UTDATE}/FLATSDC_{BAND}_{UTDATE}_{FRAMENO}.flat_deriv.fits`
+* `plp/calib/secondary/{UTDATE}/FLATSDC_N{UTDATE}S{OBSNO}_{BAND}.flat_deriv.fits`
 
