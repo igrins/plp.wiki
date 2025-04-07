@@ -5,12 +5,14 @@ Below is a list of the data products from the IGRINS-2 Pipeline along with descr
 
 ## Main reduced data products
 
-These are the main reduced data products created by the IGRINS-2 Pipeline.  They are also found in the [[Gemini Archive|https://archive.gemini.edu]].
+These are the main reduced data products created by the IGRINS-2 Pipeline, and found in the [[Gemini Archive|https://archive.gemini.edu]].
+There are three main reduced data product FITS files: the spec.fits, spec2d.fits, and spec_a0v.fits files.  The primary FITS header is stored in Extension 0 and contains most of the important header keywords.  Subsequent FITS extensions store the data.  The descriptive name of each extension is found in the EXTDESC keyword.
+  
 
 * `plp/outdata/{UTDATE}/N{UTDATE}S{OBSNO}_{BAND}.`
 
   * `spec.fits` <br>
-      File that stores the extracted 1D spectrum.  "Stellar" recipes will use optimal extraction and "Extended" recipes will use sum extraction. Columns are x pixel position on the detector and rows are echelle orders.  Pixel values are as follows.
+      File that stores the extracted 1D spectrum.  Targets reduced with "Stellar" recipes will be optimally extracted and "Extended" recipes will be sum extracted. Columns are x pixel position on the detector and rows are echelle orders.  Pixel values are as follows.
     * Ext 1 - Extracted 1D spectra.  The pixel values are detector counts.
     * Ext 2 - Extracted 1D variance of target extracted spectrum in Ext 1.
     * Ext 3 - The night's wavelength solution in microns determined from the OH sky emission lines.
@@ -23,7 +25,7 @@ These are the main reduced data products created by the IGRINS-2 Pipeline.  They
 
 
   * `spec_a0v.fits` <br>
-    File that stores many aspects of the 1D spectra in the following extensions.  Columns are x pixel position on the detector and rows are echelle orders.
+    File that stores many aspects of the 1D spectra in the following extensions.  This file provides a crudely relative flux calibration and telluric corrected spectrum.  The flux calibration and telluric correction uses the target's associated standard star and a synthetic spectrum of Vega.  This is meant to be a "quick look" calibration and might be sufficient calibration for some science cases, but we recommend you do your own flux calibration and telluric correction for other cases.  Columns are x pixel position on the detector and rows are echelle orders.
     * Ext 1 - SPEC_DIVIDE_AOV - Target spectrum divided by its associated A0V standard star and multiplied by a synthetic A0V spectrum of Vega.  This spectrum is roughly telluric corrected and relative flux calibrated.  Good for quicklook purposes or if careful telluric correction and flux calibration is not needed.  If you require a careful telluric correction and flux calibration, we recommend using the data from `.spec.fits` files for the target and associated A0V standard star along with a synthetic spectrum generated from stellar atmosphere models that matches the stellar parameters of the observed standard star.
     * Ext 2 - SPEC_DIVIDE_AOV_VARIANCE - Variance of Ext 1 propagated from the variance in the target and A0V spectra.
     * Ext 3 - WAVELENGTH - The wavelength solution in microns as determined from the OH sky emission lines in the sky frame taken for this night.  Same as `plp/calib/primary/{UTDATE}/SKY_SDC{BAND}_{UTDATE}_{FRAMENO}.wvsol_v1.fits`.
@@ -36,7 +38,7 @@ These are the main reduced data products created by the IGRINS-2 Pipeline.  They
     * Ext 9 - SPEC_DIVIDE_CONT - Same as Ext 1 but divided by the estimated continuum of the A0V standard star instead of the A0V star spectrum itself.  This leaves the target spectrum roughly relative flux calibrated but NOT telluric corrected.  With some math with other extensions in the spec_a0v.fits file, can be used to recover the fitted continuum to the A0V standard star, just the telluric lines, etc.
     * Ext 10 - SPEC_DIVIDE_CONT_VARIANCE - Variance for Ext 9.
     * Ext 11 - MASK - Mask for pixels used in A0V star continuum fit.  A value of 1 means those pixels are below the threshold and not used for the continuum fit.
-    * Ext 12 - [TO BE UPDATED]
+    * Ext 12 - ORDER_MATCH_COR - [TO BE UPDATED]
 
 
  
