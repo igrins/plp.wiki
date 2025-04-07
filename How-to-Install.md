@@ -29,7 +29,7 @@ conda install astroscrappy
 
 ## Install the PLP
 
-The most recent release for the IGRINS PLP is v3.0.0 which can be cited at and downloaded from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11080095.svg)](https://doi.org/10.5281/zenodo.11080095) or  [the releases page](https://github.com/igrins/plp/releases).
+The most recent release for the IGRINS PLP is v3.0.0 which can be cited at and downloaded from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11080095.svg)](https://doi.org/10.5281/zenodo.11080095) or  [the git repo releases page](https://github.com/igrins/plp/releases).
 
 
 You could also use "git clone" to clone master branch:
