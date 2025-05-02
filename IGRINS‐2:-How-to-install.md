@@ -29,7 +29,7 @@ conda install astroscrappy
 
 ## Install the IGRINS-2 Pipeline
 
-Both the IGRINS and IGRINS-2 pipeline releases are done on this git repo.  All IGRINS-2 releases have the prefix ```igrins2```. You can find the and download the latest tarballed release here:
+Both the IGRINS and IGRINS-2 pipeline releases are done on this git repo.  All IGRINS-2 releases have the suffix ```IGRINS-2```. You can find the and download the latest tarballed release here:
 https://github.com/igrins/plp/releases
 
 You can also install the Pipeline by running "git clone" and clone the `igrins2` branch:
