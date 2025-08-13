@@ -24,7 +24,7 @@ conda install astropy
 conda install matplotlib
 conda install pandas
 conda install simplejson
-conda install astroscrappy
+pip install astroscrappy
 ```
 
 ## Install the PLP
