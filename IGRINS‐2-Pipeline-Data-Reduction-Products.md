@@ -38,7 +38,6 @@ There are three main reduced data product FITS files: the spec.fits, spec2d.fits
     * Ext 9 - SPEC_DIVIDE_CONT - Same as Ext 1 but divided by the estimated continuum of the A0V standard star instead of the A0V star spectrum itself.  This leaves the target spectrum roughly relative flux calibrated but NOT telluric corrected.  With some math with other extensions in the spec_a0v.fits file, can be used to recover the fitted continuum to the A0V standard star, just the telluric lines, etc.
     * Ext 10 - SPEC_DIVIDE_CONT_VARIANCE - Variance for Ext 9.
     * Ext 11 - MASK - Mask for pixels used in A0V star continuum fit.  A value of 1 means those pixels are below the threshold and not used for the continuum fit.
-    * Ext 12 - ORDER_MATCH_COR - [TO BE UPDATED]
 
 
  
