@@ -71,7 +71,7 @@ stacked the 2D echellogram
     * Ext 1 - Stacked 2D **(distortion corrected?)** echellogram of the target.  Similar to `wavecor_image.fits`.
     * Ext 2 - "Synthetic" stacked 2D echellogram of the target where the extracted 1D spectrum is multiplied by the measured slit profile and then painted back onto an array the size of the detector.  Possibly useful for debugging purposes to see uncorrected comics, detector defects, etc.
 
-  * `slit_profile.json` - Average measured slit profile for a stellar target AB nodded on slit stored as two arrays in a json file.  The array labeled "profile_x" is the fractional distance across the slit, and "profile_y" is the slit profile of the target.  This is the slit profile used for optimal extraction and is [discussed further here](One-dimensional-spectra-extraction).
+  * `slit_profile.json` - ****(Note: This file i only outputted when the old "full" slit profile method is used for the optimal (stellar) extraction.  The new "column" method does not output this file.  The slit profile method is set in the run.sh script.)**** Average measured slit profile for a stellar target AB nodded on slit stored as two arrays in a json file.  The array labeled "profile_x" is the fractional distance across the slit, and "profile_y" is the slit profile of the target.  This is the slit profile used for optimal extraction and is [discussed further here](One-dimensional-spectra-extraction).
 
   * `flat_off.fits` - Stack of Flat Off exposures.
 
