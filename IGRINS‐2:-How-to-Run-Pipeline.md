@@ -38,12 +38,17 @@ The script looks like the following:
 
 #Simple script to fully run IGRINS PLP on any UTDATE
 USER=Default #Name of user running script, will be passed to FTIS headers
-VERSION=igrins-2_v3.1 #Version of PLP being used to run script, will be passed to FTIS headers
+VERSION=igrins-2_v3.3 #Version of PLP being used to run script, will be passed to FTIS headers
 SLIT_PROFILE_METHOD=column #Method for determining slit profile for optimal extraction, column=use running median per column across detector (new method, default),  full=use single median profile across entire detector (old method, might be needed for very low SNR targets)
 
 
 echo "Enter UTDATE:" #Prompt user to enter date
 read UTDATE #Get date from user
+if ! [[ "$UTDATE" =~ ^[0-9]+$ ]] #Check if UT date is integer
+    then
+        echo "UTDATE is incorrect format.  Should be YYYYMMDD."
+        exit 1 #End script if the UT DATE is wrong
+fi
 #Clean up previous files, if any
 rm -r outdata/$UTDATE
 rm -r calib/secondary/$UTDATE
@@ -61,7 +66,7 @@ python ./igr_pipe.py stellar-ab $UTDATE --correct-flexure --height-2dspec=100 --
 python ./igr_pipe.py stellar-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD #Reduce stellar sources nod off slit
 python ./igr_pipe.py extended-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION #Reduce extended sources nod on slit
 python ./igr_pipe.py extended-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION #Reduce extended sources not off slit
-python ./igr_pipe.py divide-a0v $UTDATE --user=$USER --version=$VERSION #Reduce stellar sources nod off slit
+python ./igr_pipe.py divide-a0v $UTDATE -n --user=$USER --version=$VERSION #Reduce stellar sources nod off slit
 #python igr_pipe.py plot-spec $UTDATE --html-output #Make and publish HTML preview
 #python igr_pipe.py publish-html $UTDATE #Ditto
 
@@ -203,9 +208,59 @@ Reduce just a single target (line from the recipe file).  The number after `-g` 
 
 Reduce just the H or K band (or both).  Options are `H`, `K`, and `HK`.  By default the PLP will reduce both the H and K bands, so this option is typically not needed.
 
-*`--basename-postfix="_A" --frac-slit="0,0.5"` and `--basename-postfix="_B" --frac-slit="0.5,1"`
 
-Reduce just the A or B nod of a target.  The option `--basename-postfix` sets the postfix in the filename of the data reduction products and `--frac-slit` specifies which fraction of the slit is being reduced.  These options could be useful for targets with a bad nod or where you might be worried about variation along the slit, such as for precision RVs.
+*`--frac-slit="0,0.5"`
+Extract only a portion of the slit in fraction of the slit length.  This is useful for extracting only one nod, or a single star if a binary falls on the slit.  Should be combined with `--basename-postfix` (see above) when extracting more than one portion of the slit.    The range of the slit to extract can either separated by a comma or colon:  `--frac-slit="0,0.5"` or `--frac-slit="0:0.5"`.  Multiple ranges are specified with the following format: `--frac-slit="0.1:0.4,0.6:0.9"`.  This could be useful for extracting a single star from two nods in a binary.  This argument should be applied to stellar-ab, stellar-onoff, extended-ab, or extended-onoff recipes.  If you also want to extract only a portion of the slit for the standard star, it can be applied to the a0v-ab and a0v-onoff recipes as well.  
+
+The `--basename-postfix` and `--frac-slit` arguments can be used to extract A and B nods of a target independently using `--basename-postfix="_A" --frac-slit="0,0.5"` and `--basename-postfix="_B" --frac-slit="0.5,1".  This can be useful for targets with a bad nod or for precision RVs where variation along the slit is a concern.
+
+Here is an example run.sh script for extracting the A and B nods independently for both the standard stars and targets.  This is used for precision RV data:
+
+```
+#!/bin/bash
+
+#Simple script to fully run IGRINS PLP on any UTDATE
+USER=Default #Name of user running script, will be passed to FTIS headers
+VERSION=igrins-2_v3.3 #Version of PLP being used to run script, will be passed to FTIS headers
+SLIT_PROFILE_METHOD=column #Method for determining slit profile for optimal extraction, column=use running median per column across detector (new method, default),  full=use single median profile across entire detector (old method, might be needed for very low SNR targets)
+
+
+echo "Enter UTDATE:" #Prompt user to enter date
+read UTDATE #Get date from user
+if ! [[ "$UTDATE" =~ ^[0-9]+$ ]] #Check if UT date is integer
+    then
+        echo "UTDATE is incorrect format.  Should be YYYYMMDD."
+        exit 1 #End script if the UT DATE is wrong
+fi
+#Clean up previous files, if any
+rm -r outdata/$UTDATE
+rm -r calib/secondary/$UTDATE
+rm -r calib/primary/$UTDATE
+#Run PLP
+python ./igr_pipe.py flat $UTDATE #Process flat
+python ./igr_pipe.py register-sky $UTDATE #First pass at wavelength solution using sky frame (incase THAR lamps don't exist)
+python ./igr_pipe.py flexure-setup $UTDATE #Setup files needed for flexure correction
+#python ./igr_pipe.py thar $UTDATE #First pass at wavelength solution using ThAr lamps, looks like current PLP version doesn't even use THAR lamp frames
+python ./igr_pipe.py wvlsol-sky $UTDATE #Second pass at wavelength solution using OH sky emission
+python ./igr_pipe.py a0v-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_A" --frac-slit="0,0.5" #Reduce A0V standard star data
+python ./igr_pipe.py a0v-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_B" --frac-slit="0.5,1" #Reduce A0V standard star data
+python ./igr_pipe.py a0v-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_A" --frac-slit="0,0.5"
+python ./igr_pipe.py a0v-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_B" --frac-slit="0.5,1"
+python ./igr_pipe.py stellar-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_A" --frac-slit="0,0.5" #Reduce stellar sources nod on slit
+python ./igr_pipe.py stellar-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_B" --frac-slit="0.5,1" #Reduce stellar sources nod on slit
+python ./igr_pipe.py stellar-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_A" --frac-slit="0,0.5" #Reduce stellar sources nod off slit
+python ./igr_pipe.py stellar-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --slit-profile-method=$SLIT_PROFILE_METHOD --basename-postfix="_B" --frac-slit="0.5,1" #Reduce stellar sources nod off slit
+python ./igr_pipe.py extended-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --basename-postfix="_A" --frac-slit="0,0.5" #Reduce extended sources nod on slit
+python ./igr_pipe.py extended-ab $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --basename-postfix="_B" --frac-slit="0.5,1" #Reduce extended sources nod on slit
+python ./igr_pipe.py extended-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --basename-postfix="_A" --frac-slit="0,0.5" #Reduce extended sources not off slit
+python ./igr_pipe.py extended-onoff $UTDATE --correct-flexure --height-2dspec=100 --mask-cosmics --user=$USER --version=$VERSION --basename-postfix="_B" --frac-slit="0.5,1" #Reduce extended sources not off slit
+python ./igr_pipe.py divide-a0v $UTDATE -n --user=$USER --version=$VERSION #Reduce stellar sources nod off slit
+#python igr_pipe.py plot-spec $UTDATE --html-output #Make and publish HTML preview
+#python igr_pipe.py publish-html $UTDATE #Ditto
+
+echo "Done running"
+echo $UTDATE
+```
 
 
 ***
