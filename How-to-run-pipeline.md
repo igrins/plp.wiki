@@ -248,7 +248,6 @@ echo "Done running"
 echo $UTDATE
 ```
 
-Reduce just the A or B nod of a target.  The option `--basename-postfix` sets the postfix in the filename of the data reduction products and `--frac-slit` specifies which fraction of the slit is being reduced.  These options could be useful for targets with a bad nod or where you might be worried about variation along the slit, such as for precision RVs.
 
 
 ***
