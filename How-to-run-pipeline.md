@@ -71,7 +71,7 @@ python ./igr_pipe.py divide-a0v $UTDATE #Reduce stellar sources nod off slit
 #python igr_pipe.py publish-html $UTDATE #Ditto
 
 
-python $HOME/Box/IGRINS/software/IGRINS_absolute_flux_calibrator/absolute_flux_calibrate_igrins.py $UTDATE #Automatically run the IGRINS Absolute Flux Calibrator (comment out if not used)
+python $HOME/Box/IGRINS/software/IGRINS_absolute_flux_calibrator/absolute_flux_calibrate_igrins.py $UTDATE #Automatically run the IGRINS Absolute Flux Calibrator (you will need to update the path to where you installed the absolute flux calibration scripts, comment out if not used)
 
 echo "Done running"
 echo $UTDATE
