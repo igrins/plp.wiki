@@ -32,7 +32,7 @@ These are the data products you will most likely be interested in.
     * Ext 10 - SPEC_DIVIDE_CONT_VARIANCE - Variance for Ext 9.
     * Ext 11 - MASK - Mask for pixels used in A0V star continuum fit.  A value of 1 means those pixels are below the threshold and not used for the continuum fit.
 
-
+ * `flux_a0v.fits` - Data product of the [IGRINS Absolute Flux Calibrator](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator) similar to the spec_a0v.fits files.  Details on the format can be found here in the [IGRINS Absolute Flux Calibrator wiki](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/wiki#data-products---the-flux_a0vfits-files).
 
   * `spec2d.fits` - 2D spectrum stored as a data-cube of the rectified echelle orders.  X-axis is x pixel across the detector, y-axis is the spatial axis along the IGRINS slit, and the z-axis is the echelle order.  The pixel values are detector counts.
 
