@@ -40,7 +40,7 @@ There are three main reduced data product FITS files: the spec.fits, spec2d.fits
     * Ext 11 - MASK - Mask for pixels used in A0V star continuum fit.  A value of 1 means those pixels are below the threshold and not used for the continuum fit.
 
 
- 
+  * `flux_a0v.fits` - Data product of the [IGRINS Absolute Flux Calibrator](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator) similar to the spec_a0v.fits files.  Details on the format can be found here in the [IGRINS Absolute Flux Calibrator wiki](https://github.com/kfkaplan/IGRINS_absolute_flux_calibrator/wiki#data-products---the-flux_a0vfits-files).
 
 ## Additional Data Reduction Products [TO BE UPDATED]
 
