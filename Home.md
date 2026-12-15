@@ -1,5 +1,5 @@
 # IGRINS at McDonald Observatory Pipeline Package (PLP)
- Latest version v3.3 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11080095.svg)](https://doi.org/10.5281/zenodo.11080095)
+ Latest version v3.4 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11080095.svg)](https://doi.org/10.5281/zenodo.11080095)
 
 
 
